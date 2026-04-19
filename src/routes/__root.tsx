@@ -1,4 +1,6 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouter } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useCart } from "@/lib/cart-store";
 
 import appCss from "../styles.css?url";
 
@@ -65,5 +67,33 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  const router = useRouter();
+  const items = useCart((s) => s.items);
+
+  // Listen for postMessage from iframe pages (cart bridge)
+  useEffect(() => {
+    function handler(e: MessageEvent) {
+      const data = e.data;
+      if (!data || data.source !== "sahra-cart") return;
+      if (data.type === "navigate" && typeof data.path === "string") {
+        router.navigate({ to: data.path });
+      } else if (data.type === "cart-updated") {
+        // Re-hydrate Zustand from localStorage (bridge wrote to it directly)
+        useCart.persist.rehydrate();
+      }
+    }
+    window.addEventListener("message", handler);
+    return () => window.removeEventListener("message", handler);
+  }, [router]);
+
+  // Broadcast cart state to iframes so badges stay in sync
+  useEffect(() => {
+    document.querySelectorAll("iframe").forEach((f) => {
+      try {
+        f.contentWindow?.postMessage({ source: "sahra-parent", type: "cart-state" }, "*");
+      } catch {}
+    });
+  }, [items]);
+
   return <Outlet />;
 }
