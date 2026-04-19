@@ -710,7 +710,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
       <button class="icon-btn" aria-label="Moje konto">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
       </button>
-      <button class="icon-btn cart-count" aria-label="Koszyk">
+      <button class="icon-btn header-cart" data-cart-icon aria-label="Koszyk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14l-1.5 12H6.5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
       </button>
     </nav>
@@ -1018,5 +1018,6 @@ document.querySelectorAll('section > *, .product, .edit-card').forEach(el=>{
   obs.observe(el);
 });
 </script>
+<script src="/sahra-cart-bridge.js"></script>
 </body>
 </html>
