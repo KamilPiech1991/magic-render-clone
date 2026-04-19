@@ -13,6 +13,7 @@ import { Route as SklepRouteImport } from './routes/sklep'
 import { Route as ONasRouteImport } from './routes/o-nas'
 import { Route as KoszykRouteImport } from './routes/koszyk'
 import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProduktIdRouteImport } from './routes/produkt.$id'
 
@@ -36,6 +37,11 @@ const KontaktRoute = KontaktRouteImport.update({
   path: '/kontakt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -49,6 +55,7 @@ const ProduktIdRoute = ProduktIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
   '/o-nas': typeof ONasRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
   '/o-nas': typeof ONasRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
   '/o-nas': typeof ONasRoute
@@ -74,12 +83,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kontakt' | '/koszyk' | '/o-nas' | '/sklep' | '/produkt/$id'
+  fullPaths:
+    | '/'
+    | '/checkout'
+    | '/kontakt'
+    | '/koszyk'
+    | '/o-nas'
+    | '/sklep'
+    | '/produkt/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kontakt' | '/koszyk' | '/o-nas' | '/sklep' | '/produkt/$id'
+  to:
+    | '/'
+    | '/checkout'
+    | '/kontakt'
+    | '/koszyk'
+    | '/o-nas'
+    | '/sklep'
+    | '/produkt/$id'
   id:
     | '__root__'
     | '/'
+    | '/checkout'
     | '/kontakt'
     | '/koszyk'
     | '/o-nas'
@@ -89,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckoutRoute: typeof CheckoutRoute
   KontaktRoute: typeof KontaktRoute
   KoszykRoute: typeof KoszykRoute
   ONasRoute: typeof ONasRoute
@@ -126,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KontaktRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -145,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckoutRoute: CheckoutRoute,
   KontaktRoute: KontaktRoute,
   KoszykRoute: KoszykRoute,
   ONasRoute: ONasRoute,
