@@ -14,7 +14,177 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          product_id: string
+          product_name: string
+          product_slug: string
+          quantity: number
+          unit_price_cents: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          product_id: string
+          product_name: string
+          product_slug: string
+          quantity: number
+          unit_price_cents: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          product_id?: string
+          product_name?: string
+          product_slug?: string
+          quantity?: number
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          email: string
+          first_name: string
+          id: string
+          last_name: string
+          notes: string | null
+          paid_at: string | null
+          phone: string
+          shipping_cents: number
+          shipping_city: string | null
+          shipping_locker_code: string | null
+          shipping_method: Database["public"]["Enums"]["shipping_method"]
+          shipping_postal_code: string | null
+          shipping_street: string | null
+          status: Database["public"]["Enums"]["order_status"]
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
+          subtotal_cents: number
+          total_cents: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          first_name: string
+          id?: string
+          last_name: string
+          notes?: string | null
+          paid_at?: string | null
+          phone: string
+          shipping_cents?: number
+          shipping_city?: string | null
+          shipping_locker_code?: string | null
+          shipping_method: Database["public"]["Enums"]["shipping_method"]
+          shipping_postal_code?: string | null
+          shipping_street?: string | null
+          status?: Database["public"]["Enums"]["order_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          subtotal_cents: number
+          total_cents: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: string
+          last_name?: string
+          notes?: string | null
+          paid_at?: string | null
+          phone?: string
+          shipping_cents?: number
+          shipping_city?: string | null
+          shipping_locker_code?: string | null
+          shipping_method?: Database["public"]["Enums"]["shipping_method"]
+          shipping_postal_code?: string | null
+          shipping_street?: string | null
+          status?: Database["public"]["Enums"]["order_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          subtotal_cents?: number
+          total_cents?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          active: boolean
+          badge: string | null
+          collection: string
+          color: string | null
+          created_at: string
+          description: string | null
+          dimensions: string | null
+          display_order: number
+          id: string
+          image_url: string | null
+          name: string
+          price_cents: number
+          slug: string
+          stock: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          badge?: string | null
+          collection: string
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          dimensions?: string | null
+          display_order?: number
+          id?: string
+          image_url?: string | null
+          name: string
+          price_cents: number
+          slug: string
+          stock?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          badge?: string | null
+          collection?: string
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          dimensions?: string | null
+          display_order?: number
+          id?: string
+          image_url?: string | null
+          name?: string
+          price_cents?: number
+          slug?: string
+          stock?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +193,8 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      order_status: "pending" | "paid" | "failed" | "shipped" | "cancelled"
+      shipping_method: "inpost_locker" | "inpost_courier"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +321,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      order_status: ["pending", "paid", "failed", "shipped", "cancelled"],
+      shipping_method: ["inpost_locker", "inpost_courier"],
+    },
   },
 } as const
