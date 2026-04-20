@@ -671,10 +671,67 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   }
   .edit-card.wide{margin-top:0}
   .benefits-inner{grid-template-columns:repeat(2,1fr);gap:20px}
-  .nav-left, .nav-right{display:none}
+  /* benuta-style mobile header:
+     LEFT  = MENU pill (injected into .nav-left by sahra-mobile-menu.js)
+     CENTER = logo
+     RIGHT = account + cart (search hidden) */
+  .nav-left{display:flex;justify-content:flex-start;align-items:center;gap:0}
+  .nav-left .nav-link{display:none}
+  .nav-right{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+  .nav-right .nav-link,
+  .nav-right .icon-btn[aria-label="Wyszukaj"]{display:none}
   .header-inner{grid-template-columns:1fr auto 1fr}
   .section-header{flex-direction:column;align-items:flex-start}
 }
+
+/* ======================== Mobile menu (pill button + slide-in drawer) */
+.mobile-menu-btn{display:none}
+@media (max-width:1024px){
+  .mobile-menu-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-body);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-weight:600;color:var(--sahra-ink);
+    padding:7px 14px;
+    border:1px solid var(--sahra-line);
+    border-radius:999px;
+    background:rgba(255,255,255,.6);
+    cursor:pointer;line-height:1;
+    transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+  }
+  .mobile-menu-btn:hover{color:var(--sahra-red);border-color:var(--sahra-red)}
+  .mobile-menu-btn-icon{
+    display:inline-flex;flex-direction:column;justify-content:space-between;
+    width:14px;height:10px;
+  }
+  .mobile-menu-btn-icon span{
+    display:block;height:1.5px;width:100%;
+    background:currentColor;border-radius:2px;
+  }
+}
+.mobile-menu-panel{position:fixed;inset:0;z-index:1000;pointer-events:none}
+.mobile-menu-panel.is-open{pointer-events:auto}
+.mobile-menu-backdrop{position:absolute;inset:0;background:rgba(20,16,12,.45);opacity:0;transition:opacity .3s var(--ease)}
+.mobile-menu-panel.is-open .mobile-menu-backdrop{opacity:1}
+.mobile-menu-drawer{
+  position:absolute;top:0;right:0;bottom:0;
+  width:min(86vw, 360px);
+  background:var(--sahra-cream, #faf7f2);
+  border-left:1px solid var(--sahra-line);
+  box-shadow:-20px 0 60px -20px rgba(0,0,0,.25);
+  transform:translateX(100%);
+  transition:transform .35s var(--ease);
+  display:flex;flex-direction:column;
+  font-family:var(--font-body);
+}
+.mobile-menu-panel.is-open .mobile-menu-drawer{transform:translateX(0)}
+.mobile-menu-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--sahra-line)}
+.mobile-menu-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--sahra-ink)}
+.mobile-menu-close{background:none;border:none;cursor:pointer;font-size:28px;line-height:1;color:var(--sahra-ink);padding:0 4px;transition:color .25s var(--ease)}
+.mobile-menu-close:hover{color:var(--sahra-red)}
+.mobile-menu-nav{display:flex;flex-direction:column;padding:12px 0}
+.mobile-menu-nav a{display:block;padding:16px 24px;font-size:15px;letter-spacing:.06em;color:var(--sahra-ink);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.05);transition:color .25s var(--ease), background .25s var(--ease)}
+.mobile-menu-nav a:hover{color:var(--sahra-red);background:rgba(0,0,0,.02)}
 @media (max-width:640px){
   .hero-content, .intro, .editorial, .bestsellers, .story, .custom, .newsletter, .footer{
     padding-left:24px;padding-right:24px;
@@ -692,8 +749,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 </div>
 
 <header class="header">
-  <div class="header-inner">
+  <div class="header-inner" data-menu-injected="1">
     <nav class="nav-left">
+      <button type="button" class="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false" onclick="document.getElementById('sahraMobileMenu').classList.add('is-open');document.body.style.overflow='hidden'">
+        <span class="mobile-menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="mobile-menu-btn-label">Menu</span>
+      </button>
       <a href="/sklep" target="_top" class="nav-link">Sklep</a>
       <a href="/sklep" target="_top" class="nav-link">Kolekcje</a>
       <a href="/sklep" target="_top" class="nav-link">Na zamówienie</a>
@@ -716,6 +777,23 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
     </nav>
   </div>
 </header>
+
+<div class="mobile-menu-panel" id="sahraMobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobilne">
+  <div class="mobile-menu-backdrop" onclick="document.getElementById('sahraMobileMenu').classList.remove('is-open');document.body.style.overflow=''"></div>
+  <aside class="mobile-menu-drawer">
+    <div class="mobile-menu-head">
+      <span class="mobile-menu-title">Menu</span>
+      <button type="button" class="mobile-menu-close" aria-label="Zamknij menu" onclick="document.getElementById('sahraMobileMenu').classList.remove('is-open');document.body.style.overflow=''">&times;</button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="/sklep" target="_top">Sklep</a>
+      <a href="/sklep" target="_top">Kolekcje</a>
+      <a href="/sklep" target="_top">Na zamówienie</a>
+      <a href="/o-nas" target="_top">O marce</a>
+      <a href="/kontakt" target="_top">Kontakt</a>
+    </nav>
+  </aside>
+</div>
 
 <section class="hero">
   <div class="hero-bg" id="heroBg"></div>
