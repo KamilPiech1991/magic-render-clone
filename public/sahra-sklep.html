@@ -167,6 +167,13 @@
   padding:60px 0;text-align:center;color:var(--sahra-muted);
   font-size:14px;letter-spacing:.05em;
 }
+@keyframes shopFadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.shop-main .product.is-animating{
+  animation:shopFadeIn .4s var(--ease) both;
+}
 @media (max-width:1024px){
   .shop-layout{grid-template-columns:220px 1fr;gap:40px;padding:40px 32px 100px}
   .shop-main .products{grid-template-columns:repeat(2,1fr);gap:24px}
