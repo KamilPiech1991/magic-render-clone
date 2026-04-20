@@ -661,7 +661,26 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   }
   .edit-card.wide{margin-top:0}
   .benefits-inner{grid-template-columns:repeat(2,1fr);gap:20px}
-  .nav-left, .nav-right{display:none}
+  /* Hide left nav + secondary right icons, keep cart visible */
+  .nav-left{display:none}
+  .nav-right .nav-link,
+  .nav-right .icon-btn:not(.header-cart){display:none}
+  /* Show only cart on the right, plus a MENU pill to its right */
+  .nav-right{
+    display:flex;justify-content:flex-end;align-items:center;gap:14px;
+  }
+  .nav-right::after{
+    content:"Menu";
+    font-family:var(--font-body);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-weight:600;color:var(--sahra-ink);
+    padding:7px 14px;
+    border:1px solid var(--sahra-line);
+    border-radius:999px;
+    background:rgba(255,255,255,.6);
+    cursor:pointer;
+    line-height:1;
+  }
   .header-inner{grid-template-columns:1fr auto 1fr}
   .section-header{flex-direction:column;align-items:flex-start}
 }
