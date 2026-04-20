@@ -78,7 +78,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .nav-link:hover::after{width:100%}
 .logo{display:flex;justify-content:center;align-items:center;padding:4px 12px}
-.logo img{height:60px;width:auto;display:block}
+.logo img{height:48px;width:auto;display:block}
 .icon-btn{
   width:36px;height:36px;
   display:inline-flex;align-items:center;justify-content:center;
