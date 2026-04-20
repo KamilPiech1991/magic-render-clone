@@ -2,6 +2,8 @@
   function init() {
     var header = document.querySelector('.header .header-inner');
     if (!header || header.dataset.menuInjected === '1') return;
+    // If a static MENU button is already present in the markup, skip.
+    if (document.querySelector('.mobile-menu-btn')) { header.dataset.menuInjected = '1'; return; }
     var navLeft = header.querySelector('.nav-left');
     if (!navLeft) return;
     header.dataset.menuInjected = '1';
