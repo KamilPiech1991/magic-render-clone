@@ -1109,6 +1109,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 const heroBg = document.getElementById('heroBg');
 const storyImg = document.getElementById('storyImg');
 const storySection = document.getElementById('storySection');
+const editorialCards = document.querySelectorAll('.edit-card[data-parallax]');
 
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
@@ -1130,6 +1131,21 @@ window.addEventListener('scroll', () => {
       storyImg.style.transform = `translate3d(0, ${offset}%, 0)`;
     }
   }
+
+  // Editorial cards — strong parallax
+  const vh = window.innerHeight;
+  editorialCards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > vh) return;
+    const img = card.querySelector('img');
+    if (!img) return;
+    const speed = parseFloat(card.dataset.parallax) || 0.4;
+    // progress: -1 (card below viewport) → 0 (center) → 1 (card above)
+    const progress = ((rect.top + rect.height / 2) - vh / 2) / vh;
+    // translate up to ±speed * 100px (mocna paralaksa)
+    const offset = -progress * speed * 140;
+    img.style.transform = `translate3d(0, ${offset}px, 0)`;
+  });
 }, {passive:true});
 
 const obs = new IntersectionObserver((entries)=>{
