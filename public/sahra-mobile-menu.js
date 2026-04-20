@@ -1,17 +1,20 @@
 (function () {
   function init() {
-    var navRight = document.querySelector('.header .nav-right');
-    if (!navRight || navRight.dataset.menuInjected === '1') return;
-    navRight.dataset.menuInjected = '1';
+    var header = document.querySelector('.header .header-inner');
+    if (!header || header.dataset.menuInjected === '1') return;
+    var navLeft = header.querySelector('.nav-left');
+    if (!navLeft) return;
+    header.dataset.menuInjected = '1';
 
-    // Build the MENU button
+    // Build the MENU button and put it INSIDE .nav-left so it appears in
+    // the left grid column (logo stays centered, cart/account stay right).
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mobile-menu-btn';
     btn.setAttribute('aria-label', 'Otwórz menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<span class="mobile-menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="mobile-menu-btn-label">Menu</span>';
-    navRight.appendChild(btn);
+    navLeft.insertBefore(btn, navLeft.firstChild);
 
     // Build the overlay panel
     var panel = document.createElement('div');

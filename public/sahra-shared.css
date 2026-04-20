@@ -661,14 +661,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   }
   .edit-card.wide{margin-top:0}
   .benefits-inner{grid-template-columns:repeat(2,1fr);gap:20px}
-  /* Hide left nav + secondary right icons, keep cart visible */
-  .nav-left{display:none}
-  .nav-right .nav-link,
-  .nav-right .icon-btn:not(.header-cart){display:none}
-  /* Show only cart on the right, plus a MENU pill to its right */
-  .nav-right{
-    display:flex;justify-content:flex-end;align-items:center;gap:14px;
+  /* benuta-style mobile header:
+     LEFT  = MENU pill (injected into .nav-left)
+     CENTER = logo
+     RIGHT = account + cart (search hidden) */
+  .nav-left{
+    display:flex;justify-content:flex-start;align-items:center;gap:0;
   }
+  .nav-left .nav-link{display:none}
+  .nav-right{
+    display:flex;justify-content:flex-end;align-items:center;gap:10px;
+  }
+  .nav-right .nav-link,
+  .nav-right .icon-btn[aria-label="Wyszukaj"]{display:none}
   .header-inner{grid-template-columns:1fr auto 1fr}
   .section-header{flex-direction:column;align-items:flex-start}
 }
