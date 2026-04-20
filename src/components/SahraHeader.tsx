@@ -40,12 +40,12 @@ export function SahraHeader() {
           zIndex: 100,
           maxWidth: "1440px",
           margin: "0 auto",
-          padding: "0px 47px",
+          padding: "9px 48px",
           display: "grid",
           gridTemplateColumns: "1fr auto 1fr",
           alignItems: "center",
           gap: "40px",
-          height: "30px",
+          height: "80px",
         }}
       >
         <nav style={{ display: "flex", gap: "36px", alignItems: "center" }}>
