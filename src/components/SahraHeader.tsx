@@ -31,10 +31,10 @@ export function SahraHeader() {
                       mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
             }
             .sahra-topbar-track{
-              display:flex;flex-shrink:0;align-items:center;
+              flex-shrink:0;width:max-content;white-space:nowrap;
               animation:sahra-marquee 22s linear infinite;
             }
-            .sahra-topbar-track > span.item{display:inline-flex;align-items:center;padding:0 22px;white-space:nowrap}
+            .sahra-topbar-track > span.item{display:inline-block;padding:0 22px;white-space:nowrap}
             @keyframes sahra-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
           }
         `}</style>
