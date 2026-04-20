@@ -762,9 +762,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 <header class="header">
   <div class="header-inner" data-menu-injected="1">
     <nav class="nav-left">
-      <button type="button" class="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false" onclick="document.getElementById('sahraMobileMenu').classList.add('is-open');document.body.style.overflow='hidden'">
+      <button type="button" class="mobile-menu-btn" aria-label="Otwórz menu" aria-expanded="false" onclick="(function(b){var p=document.getElementById('sahraMobileMenu');var open=!p.classList.contains('is-open');p.classList.toggle('is-open',open);b.setAttribute('aria-expanded',open?'true':'false');document.body.style.overflow=open?'hidden':'';})(this)">
         <span class="mobile-menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="mobile-menu-btn-label">Menu</span>
       </button>
       <a href="/sklep" target="_top" class="nav-link">Sklep</a>
       <a href="/sklep" target="_top" class="nav-link">Kolekcje</a>
