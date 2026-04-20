@@ -38,12 +38,12 @@
 .shop-layout{
   max-width:1440px;margin:0 auto;
   padding:48px 48px 120px;
-  display:grid;grid-template-columns:260px 1fr;gap:56px;
-  align-items:start;
+  display:flex;align-items:flex-start;gap:56px;
 }
 .shop-sidebar{
   position:sticky;top:96px;
-  align-self:start;
+  flex:0 0 260px;
+  width:260px;
   border-right:1px solid var(--sahra-line);
   padding-right:32px;
   max-height:calc(100vh - 120px);
@@ -159,9 +159,14 @@
   font-family:inherit;
 }
 /* 3 per row default */
+.shop-main{flex:1 1 auto;min-width:0;width:100%}
 .shop-main .products{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
-  max-width:none;
+  display:grid !important;
+  grid-template-columns:repeat(3,1fr) !important;
+  gap:32px;
+  max-width:none !important;
+  margin:0 !important;
+  width:100%;
 }
 .no-results{
   padding:60px 0;text-align:center;color:var(--sahra-muted);
@@ -175,18 +180,19 @@
   animation:shopFadeIn .4s var(--ease) both;
 }
 @media (max-width:1024px){
-  .shop-layout{grid-template-columns:220px 1fr;gap:40px;padding:40px 32px 100px}
-  .shop-main .products{grid-template-columns:repeat(2,1fr);gap:24px}
+  .shop-layout{gap:40px;padding:40px 32px 100px}
+  .shop-sidebar{flex:0 0 220px;width:220px}
+  .shop-main .products{grid-template-columns:repeat(2,1fr) !important;gap:24px}
 }
 @media (max-width:640px){
   .shop-hero{padding-left:24px;padding-right:24px}
   .shop-layout{
-    grid-template-columns:1fr;gap:0;
+    display:block;gap:0;
     padding:24px 20px 80px;
   }
   .shop-sidebar{
     position:fixed;top:0;left:0;bottom:0;
-    width:85%;max-width:320px;
+    width:85%;max-width:320px;flex:none;
     background:var(--sahra-cream);
     z-index:200;padding:32px 24px;
     border-right:none;border-left:1px solid var(--sahra-line);
@@ -201,7 +207,7 @@
     background:rgba(0,0,0,.4);z-index:199;
   }
   .sidebar-backdrop.open{display:block}
-  .shop-main .products{grid-template-columns:repeat(2,1fr);gap:14px}
+  .shop-main .products{grid-template-columns:repeat(2,1fr) !important;gap:14px}
   .shop-main .product-name{font-size:15px}
   .shop-main .product-dim{font-size:11px;margin-bottom:6px}
   .shop-main .product-price{font-size:13px}
