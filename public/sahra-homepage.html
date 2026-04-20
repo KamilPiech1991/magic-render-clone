@@ -753,6 +753,32 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   .products{grid-template-columns:1fr}
   .story-stats{grid-template-columns:repeat(3,1fr);gap:16px}
   .story-stat strong{font-size:32px}
+  /* Hero – wariant mobilny w stylu benuta */
+  .hero{height:auto;min-height:0;padding-bottom:48px}
+  .hero-content{
+    justify-content:flex-start;
+    padding-top:120px;padding-bottom:48px;
+    height:auto;min-height:88vh;
+    position:relative;
+  }
+  .hero-eyebrow{font-size:11px;letter-spacing:.32em;margin-bottom:32px}
+  .hero-eyebrow::before{display:none}
+  .hero-title{font-size:54px;line-height:1.02;margin-bottom:28px;max-width:100%}
+  .hero-title em::before{display:none}
+  .hero-sub{font-size:17px;margin-bottom:36px;max-width:100%}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:14px;width:100%}
+  .hero-actions .btn{width:100%;justify-content:space-between;padding:20px 24px;font-size:11px}
+  .hero-actions .btn-ghost{display:none}
+  .scroll-indicator{display:none}
+  /* Pomarańczowy akcent po lewej (trójkąt-strzałka) */
+  .hero-content::before{
+    content:"";
+    position:absolute;left:0;top:48%;
+    width:0;height:0;
+    border-top:9px solid transparent;
+    border-bottom:9px solid transparent;
+    border-left:12px solid var(--sahra-red);
+  }
 }
 </style>
 </head>
