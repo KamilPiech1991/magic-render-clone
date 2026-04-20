@@ -34,14 +34,18 @@ export function SahraHeader() {
         style={{
           background: "#fbf6ec",
           borderBottom: "1px solid #e5dccc",
-          padding: "20px 48px",
-          display: "grid",
-          gridTemplateColumns: "1fr auto 1fr",
-          alignItems: "center",
           fontFamily: "Manrope, sans-serif",
           position: "sticky",
           top: 0,
           zIndex: 100,
+          maxWidth: "1440px",
+          margin: "0 auto",
+          padding: "0px 47px",
+          display: "grid",
+          gridTemplateColumns: "1fr auto 1fr",
+          alignItems: "center",
+          gap: "40px",
+          height: "79px",
         }}
       >
         <nav style={{ display: "flex", gap: "36px", alignItems: "center" }}>
