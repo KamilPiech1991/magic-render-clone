@@ -34,25 +34,136 @@
   font-size:16px;color:var(--sahra-muted);
   max-width:560px;margin:0 auto;line-height:1.7;
 }
-.filters{
-  max-width:1440px;margin:0 auto;padding:48px 48px 24px;
+/* === Shop layout: sticky sidebar + grid === */
+.shop-layout{
+  max-width:1440px;margin:0 auto;
+  padding:48px 48px 120px;
+  display:grid;grid-template-columns:260px 1fr;gap:56px;
+  align-items:start;
+}
+.shop-sidebar{
+  position:sticky;top:96px;
+  align-self:start;
+  border-right:1px solid var(--sahra-line);
+  padding-right:32px;
+  max-height:calc(100vh - 120px);
+  overflow-y:auto;
+}
+.shop-sidebar::-webkit-scrollbar{width:4px}
+.shop-sidebar::-webkit-scrollbar-thumb{background:var(--sahra-line)}
+.sidebar-title{
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--sahra-red);font-weight:500;margin-bottom:28px;
   display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:24px;
 }
-.filter-group{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btn{
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  font-weight:500;padding:10px 18px;
+.sidebar-title button{
+  background:none;border:none;cursor:pointer;
+  font-size:10px;letter-spacing:.18em;color:var(--sahra-muted);
+  text-transform:uppercase;
+}
+.sidebar-title button:hover{color:var(--sahra-black)}
+.filter-block{
+  border-top:1px solid var(--sahra-line);
+  padding:22px 0;
+}
+.filter-block:last-child{border-bottom:1px solid var(--sahra-line)}
+.filter-label{
+  font-family:var(--font-display);
+  font-size:18px;font-weight:500;
+  margin-bottom:16px;letter-spacing:-.005em;
+}
+.filter-search{
+  width:100%;padding:10px 12px;
   border:1px solid var(--sahra-line);
-  background:transparent;color:var(--sahra-ink);
-  transition:all .3s var(--ease);cursor:pointer;
+  background:transparent;font-family:inherit;font-size:13px;
+  color:var(--sahra-ink);outline:none;
+  transition:border-color .25s var(--ease);
 }
-.filter-btn:hover{border-color:var(--sahra-black)}
-.filter-btn.active{background:var(--sahra-black);color:var(--sahra-cream);border-color:var(--sahra-black)}
+.filter-search:focus{border-color:var(--sahra-black)}
+.range-row{display:flex;gap:8px;margin-bottom:10px}
+.range-row input{
+  width:100%;padding:9px 10px;
+  border:1px solid var(--sahra-line);background:transparent;
+  font-family:inherit;font-size:12px;color:var(--sahra-ink);
+  outline:none;transition:border-color .25s var(--ease);
+}
+.range-row input:focus{border-color:var(--sahra-black)}
+.range-hint{font-size:11px;color:var(--sahra-muted);letter-spacing:.05em}
+.color-list{display:flex;flex-direction:column;gap:10px}
+.color-list label{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--sahra-ink);cursor:pointer;
+  letter-spacing:.02em;
+}
+.color-list input[type="checkbox"]{
+  appearance:none;width:14px;height:14px;
+  border:1px solid var(--sahra-line);background:transparent;
+  cursor:pointer;position:relative;
+  transition:all .2s var(--ease);
+}
+.color-list input[type="checkbox"]:checked{
+  background:var(--sahra-black);border-color:var(--sahra-black);
+}
+.color-list input[type="checkbox"]:checked::after{
+  content:"";position:absolute;left:3px;top:0px;
+  width:5px;height:9px;border:solid #fff;
+  border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+/* Right column */
+.shop-main{min-width:0}
+.shop-toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:32px;
+  padding-bottom:18px;border-bottom:1px solid var(--sahra-line);
+}
 .filter-count{font-size:12px;color:var(--sahra-muted);letter-spacing:.1em}
-.shop-grid-wrap{padding:24px 48px 120px}
+.filter-toggle-mobile{
+  display:none;background:none;border:1px solid var(--sahra-line);
+  padding:10px 16px;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;cursor:pointer;color:var(--sahra-ink);
+  font-family:inherit;
+}
+/* 3 per row default */
+.shop-main .products{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  max-width:none;
+}
+.no-results{
+  padding:60px 0;text-align:center;color:var(--sahra-muted);
+  font-size:14px;letter-spacing:.05em;
+}
+@media (max-width:1024px){
+  .shop-layout{grid-template-columns:220px 1fr;gap:40px;padding:40px 32px 100px}
+  .shop-main .products{grid-template-columns:repeat(2,1fr);gap:24px}
+}
 @media (max-width:640px){
-  .shop-hero,.shop-grid-wrap,.filters{padding-left:24px;padding-right:24px}
+  .shop-hero{padding-left:24px;padding-right:24px}
+  .shop-layout{
+    grid-template-columns:1fr;gap:0;
+    padding:24px 20px 80px;
+  }
+  .shop-sidebar{
+    position:fixed;top:0;left:0;bottom:0;
+    width:85%;max-width:320px;
+    background:var(--sahra-cream);
+    z-index:200;padding:32px 24px;
+    border-right:none;border-left:1px solid var(--sahra-line);
+    transform:translateX(-100%);
+    transition:transform .35s var(--ease);
+    max-height:100vh;
+  }
+  .shop-sidebar.open{transform:translateX(0);box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .filter-toggle-mobile{display:inline-block}
+  .sidebar-backdrop{
+    display:none;position:fixed;inset:0;
+    background:rgba(0,0,0,.4);z-index:199;
+  }
+  .sidebar-backdrop.open{display:block}
+  .shop-main .products{grid-template-columns:repeat(2,1fr);gap:14px}
+  .shop-main .product-name{font-size:15px}
+  .shop-main .product-dim{font-size:11px;margin-bottom:6px}
+  .shop-main .product-price{font-size:13px}
+  .shop-main .product-img{margin-bottom:10px}
 }
 </style></head>
 <body>
@@ -84,16 +195,52 @@
   <h1>Wszystkie <em>dywany</em></h1>
   <p>Każdy ręcznie tkany w górach Atlas z 100% owczej wełny. Krótka seria, długie historie.</p>
 </section>
-<div class="filters">
-  <div class="filter-group" id="catFilters">
-    <button class="filter-btn active" data-filter="all">Wszystkie</button>
-    <button class="filter-btn" data-filter="Beni Mrirt">Beni Mrirt</button>
-    <button class="filter-btn" data-filter="Morocco">Morocco Color</button>
-  </div>
-  <div class="filter-count"><span id="prodCount">9</span> produktów</div>
-</div>
-<section class="shop-grid-wrap">
-  <div class="products" id="productGrid">
+<section class="shop-layout">
+  <aside class="shop-sidebar" id="shopSidebar">
+    <div class="sidebar-title">
+      <span>Filtry</span>
+      <button type="button" id="resetFilters">Wyczyść</button>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Nazwa</div>
+      <input type="text" class="filter-search" id="fName" placeholder="np. Mistral, Amber…" />
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Cena (zł)</div>
+      <div class="range-row">
+        <input type="number" id="fPriceMin" placeholder="od" min="0" />
+        <input type="number" id="fPriceMax" placeholder="do" min="0" />
+      </div>
+      <div class="range-hint">3 900 — 9 800 zł</div>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Wymiary (cm)</div>
+      <div class="range-row">
+        <input type="number" id="fDimMin" placeholder="szer. od" min="0" />
+        <input type="number" id="fDimMax" placeholder="szer. do" min="0" />
+      </div>
+      <div class="range-hint">Szerokość: 112 — 350 cm</div>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Kolekcja</div>
+      <div class="color-list" id="fCollectionList">
+        <label><input type="checkbox" value="Beni Mrirt"> Beni Mrirt</label>
+        <label><input type="checkbox" value="Morocco"> Morocco Color</label>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="shop-main">
+    <div class="shop-toolbar">
+      <button type="button" class="filter-toggle-mobile" id="openFilters">Filtry</button>
+      <div class="filter-count"><span id="prodCount">9</span> produktów</div>
+    </div>
+    <div class="products" id="productGrid">
     <a href="/produkt/mistral" target="_top" class="product" data-cat="Beni Mrirt" data-color="Wielokolorowy">
       <div class="product-img">
         <span class="product-badge">Nowość</span>
@@ -184,6 +331,8 @@
       <div class="product-dim">292 × 208 cm</div>
       <div class="product-price">7 900 zł</div>
     </a>
+    </div>
+    <div class="no-results" id="noResults" style="display:none">Brak produktów spełniających kryteria.</div>
   </div>
 </section>
 <footer class="footer">
@@ -229,21 +378,70 @@
 </footer>
 
 <script>
-const buttons = document.querySelectorAll('.filter-btn');
-const products = document.querySelectorAll('#productGrid .product');
-const counter = document.getElementById('prodCount');
-buttons.forEach(b => b.addEventListener('click', () => {
-  buttons.forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  const f = b.dataset.filter;
-  let n = 0;
-  products.forEach(p => {
-    const show = f === 'all' || p.dataset.cat === f;
-    p.style.display = show ? '' : 'none';
-    if(show) n++;
+(function(){
+  const products = Array.from(document.querySelectorAll('#productGrid .product'));
+  const counter = document.getElementById('prodCount');
+  const noResults = document.getElementById('noResults');
+  const fName = document.getElementById('fName');
+  const fPriceMin = document.getElementById('fPriceMin');
+  const fPriceMax = document.getElementById('fPriceMax');
+  const fDimMin = document.getElementById('fDimMin');
+  const fDimMax = document.getElementById('fDimMax');
+  const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
+
+  // Pre-parse data
+  const data = products.map(p => {
+    const name = p.querySelector('.product-name')?.textContent.trim() || '';
+    const dimText = p.querySelector('.product-dim')?.textContent || '';
+    const priceText = p.querySelector('.product-price')?.textContent || '';
+    const dimMatch = dimText.match(/(\d+)\s*[×x]\s*(\d+)/);
+    const w = dimMatch ? parseInt(dimMatch[1],10) : 0;
+    const price = parseInt(priceText.replace(/\D/g,''),10) || 0;
+    return { el:p, name:name.toLowerCase(), price, width:w, cat:p.dataset.cat };
   });
-  counter.textContent = n;
-}));
+
+  function apply(){
+    const q = (fName.value||'').trim().toLowerCase();
+    const pMin = parseInt(fPriceMin.value,10);
+    const pMax = parseInt(fPriceMax.value,10);
+    const dMin = parseInt(fDimMin.value,10);
+    const dMax = parseInt(fDimMax.value,10);
+    const cats = Array.from(collChecks).filter(c=>c.checked).map(c=>c.value);
+    let n = 0;
+    data.forEach(d => {
+      let show = true;
+      if(q && !d.name.includes(q)) show = false;
+      if(show && !isNaN(pMin) && d.price < pMin) show = false;
+      if(show && !isNaN(pMax) && d.price > pMax) show = false;
+      if(show && !isNaN(dMin) && d.width < dMin) show = false;
+      if(show && !isNaN(dMax) && d.width > dMax) show = false;
+      if(show && cats.length && !cats.includes(d.cat)) show = false;
+      d.el.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    counter.textContent = n;
+    noResults.style.display = n === 0 ? 'block' : 'none';
+  }
+
+  [fName,fPriceMin,fPriceMax,fDimMin,fDimMax].forEach(i=>i.addEventListener('input', apply));
+  collChecks.forEach(c=>c.addEventListener('change', apply));
+
+  document.getElementById('resetFilters').addEventListener('click', ()=>{
+    fName.value=''; fPriceMin.value=''; fPriceMax.value='';
+    fDimMin.value=''; fDimMax.value='';
+    collChecks.forEach(c=>c.checked=false);
+    apply();
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.getElementById('shopSidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  const openBtn = document.getElementById('openFilters');
+  function openSb(){ sidebar.classList.add('open'); backdrop.classList.add('open'); }
+  function closeSb(){ sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+  openBtn?.addEventListener('click', openSb);
+  backdrop?.addEventListener('click', closeSb);
+})();
 </script>
 <script>
 const obs = new IntersectionObserver((entries)=>{
