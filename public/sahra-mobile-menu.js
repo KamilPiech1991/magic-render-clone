@@ -15,6 +15,22 @@
     btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<span class="mobile-menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="mobile-menu-btn-label">Menu</span>';
     navLeft.insertBefore(btn, navLeft.firstChild);
+    setTimeout(function () {
+      var cs = getComputedStyle(btn);
+      var rect = btn.getBoundingClientRect();
+      var navL = navLeft.getBoundingClientRect();
+      var navRel = header.querySelector('.nav-right');
+      var navR = navRel.getBoundingClientRect();
+      var icons = Array.from(header.querySelectorAll('.nav-right .icon-btn')).map(function (b) {
+        var r = b.getBoundingClientRect();
+        return b.getAttribute('aria-label') + ':' + getComputedStyle(b).display + '/' + Math.round(r.width) + 'x' + Math.round(r.height);
+      });
+      console.log('[diag] win=' + window.innerWidth + 'x' + window.innerHeight +
+        ' btn=' + cs.display + '/' + Math.round(rect.width) + 'x' + Math.round(rect.height) +
+        ' navL=' + Math.round(navL.width) + 'x' + Math.round(navL.height) + '@' + Math.round(navL.x) +
+        ' navR=' + Math.round(navR.width) + 'x' + Math.round(navR.height) + '@' + Math.round(navR.x) +
+        ' icons=' + icons.join(','));
+    }, 200);
 
     // Build the overlay panel
     var panel = document.createElement('div');
