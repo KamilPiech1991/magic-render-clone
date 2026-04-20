@@ -789,13 +789,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 </header>
 
 <div class="mobile-menu-panel" id="sahraMobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobilne">
-  <div class="mobile-menu-backdrop" onclick="document.getElementById('sahraMobileMenu').classList.remove('is-open');document.body.style.overflow=''"></div>
+  <div class="mobile-menu-backdrop" onclick="closeSahraMenu()"></div>
   <aside class="mobile-menu-drawer">
     <div class="mobile-menu-head">
       <span class="mobile-menu-title">Menu</span>
-      <button type="button" class="mobile-menu-close" aria-label="Zamknij menu" onclick="document.getElementById('sahraMobileMenu').classList.remove('is-open');document.body.style.overflow=''">&times;</button>
+      <button type="button" class="mobile-menu-close" aria-label="Zamknij menu" onclick="closeSahraMenu()">&times;</button>
     </div>
-    <nav class="mobile-menu-nav">
+    <nav class="mobile-menu-nav" onclick="if(event.target.tagName==='A')closeSahraMenu()">
       <a href="/sklep" target="_top">Sklep</a>
       <a href="/sklep" target="_top">Kolekcje</a>
       <a href="/sklep" target="_top">Na zamówienie</a>
@@ -804,6 +804,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
     </nav>
   </aside>
 </div>
+<script>
+  function closeSahraMenu(){
+    var p=document.getElementById('sahraMobileMenu');
+    if(p)p.classList.remove('is-open');
+    var b=document.querySelector('.mobile-menu-btn');
+    if(b)b.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSahraMenu();});
+</script>
 
 <section class="hero">
   <div class="hero-bg" id="heroBg"></div>
