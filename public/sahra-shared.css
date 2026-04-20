@@ -682,25 +682,36 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .mobile-menu-btn{display:none}
 @media (max-width:1024px){
   .mobile-menu-btn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--font-body);
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
-    font-weight:600;color:var(--sahra-ink);
-    padding:7px 14px;
-    border:1px solid var(--sahra-line);
-    border-radius:999px;
-    background:rgba(255,255,255,.6);
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;padding:0;
+    color:var(--sahra-ink);
+    border:none;background:transparent;
     cursor:pointer;line-height:1;
-    transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    transition:color .25s var(--ease);
   }
-  .mobile-menu-btn:hover{color:var(--sahra-red);border-color:var(--sahra-red)}
+  .mobile-menu-btn:hover{color:var(--sahra-red)}
+  .mobile-menu-btn-label{display:none}
   .mobile-menu-btn-icon{
-    display:inline-flex;flex-direction:column;justify-content:space-between;
-    width:14px;height:10px;
+    position:relative;display:inline-block;
+    width:22px;height:16px;
   }
   .mobile-menu-btn-icon span{
-    display:block;height:1.5px;width:100%;
+    position:absolute;left:0;display:block;
+    height:1.5px;width:100%;
     background:currentColor;border-radius:2px;
+    transition:transform .3s var(--ease), opacity .2s var(--ease), top .3s var(--ease);
+  }
+  .mobile-menu-btn-icon span:nth-child(1){top:0}
+  .mobile-menu-btn-icon span:nth-child(2){top:50%;transform:translateY(-50%)}
+  .mobile-menu-btn-icon span:nth-child(3){top:100%;transform:translateY(-100%)}
+  .mobile-menu-btn[aria-expanded="true"] .mobile-menu-btn-icon span:nth-child(1){
+    top:50%;transform:translateY(-50%) rotate(45deg);
+  }
+  .mobile-menu-btn[aria-expanded="true"] .mobile-menu-btn-icon span:nth-child(2){
+    opacity:0;
+  }
+  .mobile-menu-btn[aria-expanded="true"] .mobile-menu-btn-icon span:nth-child(3){
+    top:50%;transform:translateY(-50%) rotate(-45deg);
   }
 }
 
