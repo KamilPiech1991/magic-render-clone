@@ -195,16 +195,52 @@
   <h1>Wszystkie <em>dywany</em></h1>
   <p>Każdy ręcznie tkany w górach Atlas z 100% owczej wełny. Krótka seria, długie historie.</p>
 </section>
-<div class="filters">
-  <div class="filter-group" id="catFilters">
-    <button class="filter-btn active" data-filter="all">Wszystkie</button>
-    <button class="filter-btn" data-filter="Beni Mrirt">Beni Mrirt</button>
-    <button class="filter-btn" data-filter="Morocco">Morocco Color</button>
-  </div>
-  <div class="filter-count"><span id="prodCount">9</span> produktów</div>
-</div>
-<section class="shop-grid-wrap">
-  <div class="products" id="productGrid">
+<section class="shop-layout">
+  <aside class="shop-sidebar" id="shopSidebar">
+    <div class="sidebar-title">
+      <span>Filtry</span>
+      <button type="button" id="resetFilters">Wyczyść</button>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Nazwa</div>
+      <input type="text" class="filter-search" id="fName" placeholder="np. Mistral, Amber…" />
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Cena (zł)</div>
+      <div class="range-row">
+        <input type="number" id="fPriceMin" placeholder="od" min="0" />
+        <input type="number" id="fPriceMax" placeholder="do" min="0" />
+      </div>
+      <div class="range-hint">3 900 — 9 800 zł</div>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Wymiary (cm)</div>
+      <div class="range-row">
+        <input type="number" id="fDimMin" placeholder="szer. od" min="0" />
+        <input type="number" id="fDimMax" placeholder="szer. do" min="0" />
+      </div>
+      <div class="range-hint">Szerokość: 112 — 350 cm</div>
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Kolekcja</div>
+      <div class="color-list" id="fCollectionList">
+        <label><input type="checkbox" value="Beni Mrirt"> Beni Mrirt</label>
+        <label><input type="checkbox" value="Morocco"> Morocco Color</label>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="shop-main">
+    <div class="shop-toolbar">
+      <button type="button" class="filter-toggle-mobile" id="openFilters">Filtry</button>
+      <div class="filter-count"><span id="prodCount">9</span> produktów</div>
+    </div>
+    <div class="products" id="productGrid">
     <a href="/produkt/mistral" target="_top" class="product" data-cat="Beni Mrirt" data-color="Wielokolorowy">
       <div class="product-img">
         <span class="product-badge">Nowość</span>
@@ -295,6 +331,8 @@
       <div class="product-dim">292 × 208 cm</div>
       <div class="product-price">7 900 zł</div>
     </a>
+    </div>
+    <div class="no-results" id="noResults" style="display:none">Brak produktów spełniających kryteria.</div>
   </div>
 </section>
 <footer class="footer">
