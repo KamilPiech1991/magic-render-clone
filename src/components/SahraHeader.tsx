@@ -45,7 +45,7 @@ export function SahraHeader() {
           gridTemplateColumns: "1fr auto 1fr",
           alignItems: "center",
           gap: "40px",
-          height: "79px",
+          height: "30px",
         }}
       >
         <nav style={{ display: "flex", gap: "36px", alignItems: "center" }}>
