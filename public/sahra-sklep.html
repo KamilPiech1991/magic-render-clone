@@ -378,21 +378,70 @@
 </footer>
 
 <script>
-const buttons = document.querySelectorAll('.filter-btn');
-const products = document.querySelectorAll('#productGrid .product');
-const counter = document.getElementById('prodCount');
-buttons.forEach(b => b.addEventListener('click', () => {
-  buttons.forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  const f = b.dataset.filter;
-  let n = 0;
-  products.forEach(p => {
-    const show = f === 'all' || p.dataset.cat === f;
-    p.style.display = show ? '' : 'none';
-    if(show) n++;
+(function(){
+  const products = Array.from(document.querySelectorAll('#productGrid .product'));
+  const counter = document.getElementById('prodCount');
+  const noResults = document.getElementById('noResults');
+  const fName = document.getElementById('fName');
+  const fPriceMin = document.getElementById('fPriceMin');
+  const fPriceMax = document.getElementById('fPriceMax');
+  const fDimMin = document.getElementById('fDimMin');
+  const fDimMax = document.getElementById('fDimMax');
+  const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
+
+  // Pre-parse data
+  const data = products.map(p => {
+    const name = p.querySelector('.product-name')?.textContent.trim() || '';
+    const dimText = p.querySelector('.product-dim')?.textContent || '';
+    const priceText = p.querySelector('.product-price')?.textContent || '';
+    const dimMatch = dimText.match(/(\d+)\s*[×x]\s*(\d+)/);
+    const w = dimMatch ? parseInt(dimMatch[1],10) : 0;
+    const price = parseInt(priceText.replace(/\D/g,''),10) || 0;
+    return { el:p, name:name.toLowerCase(), price, width:w, cat:p.dataset.cat };
   });
-  counter.textContent = n;
-}));
+
+  function apply(){
+    const q = (fName.value||'').trim().toLowerCase();
+    const pMin = parseInt(fPriceMin.value,10);
+    const pMax = parseInt(fPriceMax.value,10);
+    const dMin = parseInt(fDimMin.value,10);
+    const dMax = parseInt(fDimMax.value,10);
+    const cats = Array.from(collChecks).filter(c=>c.checked).map(c=>c.value);
+    let n = 0;
+    data.forEach(d => {
+      let show = true;
+      if(q && !d.name.includes(q)) show = false;
+      if(show && !isNaN(pMin) && d.price < pMin) show = false;
+      if(show && !isNaN(pMax) && d.price > pMax) show = false;
+      if(show && !isNaN(dMin) && d.width < dMin) show = false;
+      if(show && !isNaN(dMax) && d.width > dMax) show = false;
+      if(show && cats.length && !cats.includes(d.cat)) show = false;
+      d.el.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    counter.textContent = n;
+    noResults.style.display = n === 0 ? 'block' : 'none';
+  }
+
+  [fName,fPriceMin,fPriceMax,fDimMin,fDimMax].forEach(i=>i.addEventListener('input', apply));
+  collChecks.forEach(c=>c.addEventListener('change', apply));
+
+  document.getElementById('resetFilters').addEventListener('click', ()=>{
+    fName.value=''; fPriceMin.value=''; fPriceMax.value='';
+    fDimMin.value=''; fDimMax.value='';
+    collChecks.forEach(c=>c.checked=false);
+    apply();
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.getElementById('shopSidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  const openBtn = document.getElementById('openFilters');
+  function openSb(){ sidebar.classList.add('open'); backdrop.classList.add('open'); }
+  function closeSb(){ sidebar.classList.remove('open'); backdrop.classList.remove('open'); }
+  openBtn?.addEventListener('click', openSb);
+  backdrop?.addEventListener('click', closeSb);
+})();
 </script>
 <script>
 const obs = new IntersectionObserver((entries)=>{
