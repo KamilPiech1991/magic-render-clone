@@ -220,6 +220,16 @@
     </div>
 
     <div class="filter-block">
+      <div class="filter-label">Sortuj</div>
+      <select id="fSort" class="filter-select">
+        <option value="newest">Najnowsze</option>
+        <option value="price-asc">Cena: rosnąco</option>
+        <option value="price-desc">Cena: malejąco</option>
+        <option value="name-asc">Nazwa: A–Z</option>
+      </select>
+    </div>
+
+    <div class="filter-block">
       <div class="filter-label">Cena (zł)</div>
       <div class="range-row">
         <input type="number" id="fPriceMin" placeholder="od" min="0" />
