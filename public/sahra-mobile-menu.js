@@ -1,8 +1,12 @@
 (function () {
+  console.log('[sahra-menu] script loaded');
   function init() {
+    console.log('[sahra-menu] init', { ready: document.readyState });
     var header = document.querySelector('.header .header-inner');
+    console.log('[sahra-menu] header found?', !!header);
     if (!header || header.dataset.menuInjected === '1') return;
     var navLeft = header.querySelector('.nav-left');
+    console.log('[sahra-menu] navLeft found?', !!navLeft);
     if (!navLeft) return;
     header.dataset.menuInjected = '1';
 
