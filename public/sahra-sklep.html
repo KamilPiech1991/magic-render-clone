@@ -436,6 +436,9 @@
   const fDimMin = document.getElementById('fDimMin');
   const fDimMax = document.getElementById('fDimMax');
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
+  const chipsBox = document.getElementById('activeChips');
+
+  const X_SVG = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M1 1l8 8M9 1l-8 8"/></svg>';
 
   // Pre-parse data
   const data = products.map((p, i) => {
@@ -470,6 +473,47 @@
     counter.textContent = n;
     noResults.style.display = n === 0 ? 'block' : 'none';
     sortGrid();
+    renderChips();
+  }
+
+  function makeChip(label, onRemove){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = label + X_SVG;
+    b.addEventListener('click', onRemove);
+    return b;
+  }
+
+  function renderChips(){
+    chipsBox.innerHTML = '';
+    const q = (fName.value||'').trim();
+    if(q) chipsBox.appendChild(makeChip('Nazwa: '+q, ()=>{ fName.value=''; apply(); }));
+    const pMin = fPriceMin.value, pMax = fPriceMax.value;
+    if(pMin || pMax){
+      const lbl = 'Cena: '+(pMin||'0')+'–'+(pMax||'∞')+' zł';
+      chipsBox.appendChild(makeChip(lbl, ()=>{ fPriceMin.value=''; fPriceMax.value=''; apply(); }));
+    }
+    const dMin = fDimMin.value, dMax = fDimMax.value;
+    if(dMin || dMax){
+      const lbl = 'Szer: '+(dMin||'0')+'–'+(dMax||'∞')+' cm';
+      chipsBox.appendChild(makeChip(lbl, ()=>{ fDimMin.value=''; fDimMax.value=''; apply(); }));
+    }
+    Array.from(collChecks).filter(c=>c.checked).forEach(c=>{
+      chipsBox.appendChild(makeChip(c.value, ()=>{ c.checked=false; apply(); }));
+    });
+    if(chipsBox.children.length){
+      const clr = document.createElement('button');
+      clr.type='button'; clr.className='chip chip-clear';
+      clr.textContent = 'Wyczyść wszystkie';
+      clr.addEventListener('click', ()=>{
+        fName.value=''; fPriceMin.value=''; fPriceMax.value='';
+        fDimMin.value=''; fDimMax.value='';
+        collChecks.forEach(c=>c.checked=false);
+        apply();
+      });
+      chipsBox.appendChild(clr);
+    }
   }
 
   function sortGrid(){
