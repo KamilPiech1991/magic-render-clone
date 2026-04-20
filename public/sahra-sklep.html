@@ -129,6 +129,29 @@
   padding-bottom:18px;border-bottom:1px solid var(--sahra-line);
 }
 .filter-count{font-size:12px;color:var(--sahra-muted);letter-spacing:.1em}
+.active-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:24px;
+}
+.active-chips:empty{display:none}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 10px 7px 12px;
+  border:1px solid var(--sahra-line);
+  background:var(--sahra-paper);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sahra-ink);font-weight:500;
+  cursor:pointer;font-family:inherit;
+  transition:all .25s var(--ease);
+}
+.chip:hover{border-color:var(--sahra-black);background:var(--sahra-black);color:var(--sahra-cream)}
+.chip svg{width:10px;height:10px;stroke-width:2}
+.chip-clear{
+  border-color:transparent;background:transparent;
+  text-decoration:underline;text-underline-offset:3px;
+  color:var(--sahra-muted);
+}
+.chip-clear:hover{background:transparent;color:var(--sahra-red);border-color:transparent}
 .filter-toggle-mobile{
   display:none;background:none;border:1px solid var(--sahra-line);
   padding:10px 16px;font-size:11px;letter-spacing:.2em;
@@ -262,6 +285,7 @@
       <button type="button" class="filter-toggle-mobile" id="openFilters">Filtry</button>
       <div class="filter-count"><span id="prodCount">9</span> produktów</div>
     </div>
+    <div class="active-chips" id="activeChips"></div>
     <div class="products" id="productGrid">
     <a href="/produkt/mistral" target="_top" class="product" data-cat="Beni Mrirt" data-color="Wielokolorowy">
       <div class="product-img">
@@ -412,6 +436,9 @@
   const fDimMin = document.getElementById('fDimMin');
   const fDimMax = document.getElementById('fDimMax');
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
+  const chipsBox = document.getElementById('activeChips');
+
+  const X_SVG = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M1 1l8 8M9 1l-8 8"/></svg>';
 
   // Pre-parse data
   const data = products.map((p, i) => {
@@ -446,6 +473,47 @@
     counter.textContent = n;
     noResults.style.display = n === 0 ? 'block' : 'none';
     sortGrid();
+    renderChips();
+  }
+
+  function makeChip(label, onRemove){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = label + X_SVG;
+    b.addEventListener('click', onRemove);
+    return b;
+  }
+
+  function renderChips(){
+    chipsBox.innerHTML = '';
+    const q = (fName.value||'').trim();
+    if(q) chipsBox.appendChild(makeChip('Nazwa: '+q, ()=>{ fName.value=''; apply(); }));
+    const pMin = fPriceMin.value, pMax = fPriceMax.value;
+    if(pMin || pMax){
+      const lbl = 'Cena: '+(pMin||'0')+'–'+(pMax||'∞')+' zł';
+      chipsBox.appendChild(makeChip(lbl, ()=>{ fPriceMin.value=''; fPriceMax.value=''; apply(); }));
+    }
+    const dMin = fDimMin.value, dMax = fDimMax.value;
+    if(dMin || dMax){
+      const lbl = 'Szer: '+(dMin||'0')+'–'+(dMax||'∞')+' cm';
+      chipsBox.appendChild(makeChip(lbl, ()=>{ fDimMin.value=''; fDimMax.value=''; apply(); }));
+    }
+    Array.from(collChecks).filter(c=>c.checked).forEach(c=>{
+      chipsBox.appendChild(makeChip(c.value, ()=>{ c.checked=false; apply(); }));
+    });
+    if(chipsBox.children.length){
+      const clr = document.createElement('button');
+      clr.type='button'; clr.className='chip chip-clear';
+      clr.textContent = 'Wyczyść wszystkie';
+      clr.addEventListener('click', ()=>{
+        fName.value=''; fPriceMin.value=''; fPriceMax.value='';
+        fDimMin.value=''; fDimMax.value='';
+        collChecks.forEach(c=>c.checked=false);
+        apply();
+      });
+      chipsBox.appendChild(clr);
+    }
   }
 
   function sortGrid(){
@@ -489,6 +557,8 @@ const obs = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
 }, {threshold:.1, rootMargin:'0px 0px -50px 0px'});
 document.querySelectorAll('section > *, .product, .edit-card, .accordion-item, .team-card, .value-card').forEach(el=>{
+  // exclude shop grid products to keep them always visible after sort/filter
+  if(el.classList.contains('product') && el.closest('#productGrid')) return;
   el.classList.add('fade-up'); obs.observe(el);
 });
 </script>
