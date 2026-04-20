@@ -489,6 +489,8 @@ const obs = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
 }, {threshold:.1, rootMargin:'0px 0px -50px 0px'});
 document.querySelectorAll('section > *, .product, .edit-card, .accordion-item, .team-card, .value-card').forEach(el=>{
+  // exclude shop grid products to keep them always visible after sort/filter
+  if(el.classList.contains('product') && el.closest('#productGrid')) return;
   el.classList.add('fade-up'); obs.observe(el);
 });
 </script>
