@@ -535,6 +535,21 @@
       }
     });
     sorted.forEach(d => grid.appendChild(d.el));
+    animateVisible();
+  }
+
+  let animTimer;
+  function animateVisible(){
+    clearTimeout(animTimer);
+    data.forEach(d => d.el.classList.remove('is-animating'));
+    // force reflow so re-adding the class restarts the animation
+    void grid.offsetWidth;
+    data.forEach(d => {
+      if(d.el.style.display !== 'none') d.el.classList.add('is-animating');
+    });
+    animTimer = setTimeout(()=>{
+      data.forEach(d => d.el.classList.remove('is-animating'));
+    }, 500);
   }
 
   [fName,fPriceMin,fPriceMax,fDimMin,fDimMax].forEach(i=>i.addEventListener('input', apply));
