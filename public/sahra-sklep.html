@@ -404,7 +404,9 @@
   const products = Array.from(document.querySelectorAll('#productGrid .product'));
   const counter = document.getElementById('prodCount');
   const noResults = document.getElementById('noResults');
+  const grid = document.getElementById('productGrid');
   const fName = document.getElementById('fName');
+  const fSort = document.getElementById('fSort');
   const fPriceMin = document.getElementById('fPriceMin');
   const fPriceMax = document.getElementById('fPriceMax');
   const fDimMin = document.getElementById('fDimMin');
@@ -412,14 +414,14 @@
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
 
   // Pre-parse data
-  const data = products.map(p => {
+  const data = products.map((p, i) => {
     const name = p.querySelector('.product-name')?.textContent.trim() || '';
     const dimText = p.querySelector('.product-dim')?.textContent || '';
     const priceText = p.querySelector('.product-price')?.textContent || '';
     const dimMatch = dimText.match(/(\d+)\s*[×x]\s*(\d+)/);
     const w = dimMatch ? parseInt(dimMatch[1],10) : 0;
     const price = parseInt(priceText.replace(/\D/g,''),10) || 0;
-    return { el:p, name:name.toLowerCase(), price, width:w, cat:p.dataset.cat };
+    return { el:p, name:name.toLowerCase(), price, width:w, cat:p.dataset.cat, order:i };
   });
 
   function apply(){
@@ -443,10 +445,26 @@
     });
     counter.textContent = n;
     noResults.style.display = n === 0 ? 'block' : 'none';
+    sortGrid();
+  }
+
+  function sortGrid(){
+    const mode = fSort.value;
+    const sorted = data.slice().sort((a,b)=>{
+      switch(mode){
+        case 'price-asc':  return a.price - b.price;
+        case 'price-desc': return b.price - a.price;
+        case 'name-asc':   return a.name.localeCompare(b.name, 'pl');
+        case 'newest':
+        default:           return a.order - b.order;
+      }
+    });
+    sorted.forEach(d => grid.appendChild(d.el));
   }
 
   [fName,fPriceMin,fPriceMax,fDimMin,fDimMax].forEach(i=>i.addEventListener('input', apply));
   collChecks.forEach(c=>c.addEventListener('change', apply));
+  fSort.addEventListener('change', sortGrid);
 
   document.getElementById('resetFilters').addEventListener('click', ()=>{
     fName.value=''; fPriceMin.value=''; fPriceMax.value='';
