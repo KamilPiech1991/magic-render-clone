@@ -104,7 +104,22 @@
   .contact-hero,.contact-wrap,.faq-section{padding-left:24px;padding-right:24px}
   .field-row{grid-template-columns:1fr}
 }
-</style></head>
+</style><style>
+.topbar{overflow:hidden}
+.topbar-marquee{display:none}
+@media (max-width: 768px){
+  .topbar-static{display:none}
+  .topbar-marquee{display:flex;width:100%;overflow:hidden;white-space:nowrap;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);}
+  .topbar-track{flex-shrink:0;width:max-content;white-space:nowrap;
+    animation:sahra-marquee 22s linear infinite}
+  .topbar-track > span.topbar-item{display:inline-block;padding:0 22px;white-space:nowrap}
+  @keyframes sahra-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+}
+</style>
+
+</head>
 <body>
 <div class="topbar"><span class="topbar-static">Darmowa dostawa InPost od 500 zł <span class="diamond"></span> Ręcznie tkane w Maroku <span class="diamond"></span> Dywan na zamówienie 6–15 tygodni</span><div class="topbar-marquee" aria-hidden="true"><div class="topbar-track"><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span></div></div></div>
 <header class="header">
