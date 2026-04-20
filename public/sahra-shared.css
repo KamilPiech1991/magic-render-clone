@@ -38,6 +38,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   padding:10px 0;
   text-align:center;
   font-weight:300;
+  overflow:hidden;
 }
 .topbar .diamond{
   display:inline-block;width:6px;height:6px;
@@ -45,6 +46,37 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   transform:rotate(45deg);
   margin:0 14px;
   position:relative;top:-1px;
+}
+
+/* Mobile auto-scrolling marquee for topbar */
+.topbar-marquee{display:none}
+@media (max-width: 768px){
+  .topbar-static{display:none}
+  .topbar-marquee{
+    display:flex;
+    width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .topbar-track{
+    display:flex;
+    flex-shrink:0;
+    align-items:center;
+    gap:0;
+    animation: sahra-marquee 22s linear infinite;
+  }
+  .topbar-track > span.topbar-item{
+    display:inline-flex;
+    align-items:center;
+    padding:0 22px;
+    white-space:nowrap;
+  }
+  @keyframes sahra-marquee{
+    from{ transform: translateX(0); }
+    to  { transform: translateX(-50%); }
+  }
 }
 
 .header{
