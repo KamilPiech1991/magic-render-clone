@@ -20,6 +20,24 @@
     btn.innerHTML = '<span class="mobile-menu-btn-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="mobile-menu-btn-label">Menu</span>';
     navLeft.insertBefore(btn, navLeft.firstChild);
 
+    setTimeout(function () {
+      var cs = getComputedStyle(btn);
+      var rect = btn.getBoundingClientRect();
+      var navL = navLeft.getBoundingClientRect();
+      var navR = header.querySelector('.nav-right').getBoundingClientRect();
+      var iconBtns = header.querySelectorAll('.nav-right .icon-btn');
+      var iconInfo = Array.from(iconBtns).map(function (b) {
+        var r = b.getBoundingClientRect();
+        return { aria: b.getAttribute('aria-label'), display: getComputedStyle(b).display, w: r.width, h: r.height, x: r.x };
+      });
+      console.log('[sahra-menu] btn cs', { display: cs.display, visibility: cs.visibility, opacity: cs.opacity });
+      console.log('[sahra-menu] btn rect', rect);
+      console.log('[sahra-menu] navLeft rect', navL);
+      console.log('[sahra-menu] navRight rect', navR);
+      console.log('[sahra-menu] icons', iconInfo);
+      console.log('[sahra-menu] window', window.innerWidth, window.innerHeight);
+    }, 200);
+
     // Build the overlay panel
     var panel = document.createElement('div');
     panel.className = 'mobile-menu-panel';
