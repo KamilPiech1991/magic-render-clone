@@ -14,21 +14,46 @@ export function SahraHeader() {
 
   return (
     <>
-      <div
-        style={{
-          background: "#1a1a1a",
-          color: "#f5ede1",
-          fontSize: "11px",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          padding: "10px 0",
-          textAlign: "center",
-          fontFamily: "Manrope, sans-serif",
-        }}
-      >
-        Darmowa dostawa InPost od 500 zł <span style={{ color: "#c8533c", margin: "0 12px" }}>◆</span>{" "}
-        Ręcznie tkane w Maroku <span style={{ color: "#c8533c", margin: "0 12px" }}>◆</span> Dywan
-        na zamówienie 6–15 tygodni
+      <div className="sahra-topbar">
+        <style>{`
+          .sahra-topbar{
+            background:#1a1a1a;color:#f5ede1;font-size:11px;
+            letter-spacing:.2em;text-transform:uppercase;padding:10px 0;
+            text-align:center;font-family:Manrope,sans-serif;overflow:hidden;
+          }
+          .sahra-topbar .diamond{color:#c8533c;margin:0 12px}
+          .sahra-topbar-marquee{display:none}
+          @media (max-width:768px){
+            .sahra-topbar-static{display:none}
+            .sahra-topbar-marquee{
+              display:flex;width:100%;overflow:hidden;white-space:nowrap;
+              -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+                      mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+            }
+            .sahra-topbar-track{
+              display:flex;flex-shrink:0;align-items:center;
+              animation:sahra-marquee 22s linear infinite;
+            }
+            .sahra-topbar-track > span.item{display:inline-flex;align-items:center;padding:0 22px;white-space:nowrap}
+            @keyframes sahra-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+          }
+        `}</style>
+        <span className="sahra-topbar-static">
+          Darmowa dostawa InPost od 500 zł <span className="diamond">◆</span>
+          Ręcznie tkane w Maroku <span className="diamond">◆</span>
+          Dywan na zamówienie 6–15 tygodni
+        </span>
+        <div className="sahra-topbar-marquee" aria-hidden="true">
+          <div className="sahra-topbar-track">
+            {[0, 1].map((k) => (
+              <span key={k} style={{ display: "contents" }}>
+                <span className="item">Darmowa dostawa InPost od 500 zł <span className="diamond">◆</span></span>
+                <span className="item">Ręcznie tkane w Maroku <span className="diamond">◆</span></span>
+                <span className="item">Dywan na zamówienie 6–15 tygodni <span className="diamond">◆</span></span>
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
       <header
         style={{
