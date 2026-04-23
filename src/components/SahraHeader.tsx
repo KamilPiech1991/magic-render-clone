@@ -20,8 +20,10 @@ export function SahraHeader() {
             background:#1a1a1a;color:#f5ede1;font-size:11px;
             letter-spacing:.2em;text-transform:uppercase;padding:10px 0;
             text-align:center;font-family:Manrope,sans-serif;overflow:hidden;
+            white-space:nowrap;
           }
           .sahra-topbar .diamond{color:#c8533c;margin:0 12px}
+          .sahra-topbar-static{display:inline-block;white-space:nowrap}
           .sahra-topbar-marquee{display:none}
           @media (max-width:768px){
             .sahra-topbar-static{display:none}
