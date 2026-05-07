@@ -382,7 +382,34 @@
 </footer>
 
 <script>
-(function(){
+(async function(){
+  const SUPABASE_URL = 'https://njfvdiggggawmwvvrqce.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qZnZkaWdnZ2dhd213dnZycWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MjY5OTcsImV4cCI6MjA5MjIwMjk5N30.UFt1XmU0w3Zbn3L-uo5jmUYrYxEhvB-aLHHMLIoUj5o';
+  const gridEl = document.getElementById('productGrid');
+  function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function fmtPrice(c){ return (c/100).toLocaleString('pl-PL',{maximumFractionDigits:0}) + ' zł'; }
+  function badgeClass(b){ return /limit/i.test(b||'') ? 'limited' : ''; }
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/products?active=eq.true&order=display_order.asc&select=slug,name,dimensions,price_cents,badge,collection,color,image_url', {
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer '+SUPABASE_KEY }
+    });
+    const items = await res.json();
+    gridEl.innerHTML = items.map(p => `
+      <a href="/produkt/${encodeURIComponent(p.slug)}" target="_top" class="product" data-cat="${escapeHtml(p.collection)}" data-color="${escapeHtml(p.color||'')}">
+        <div class="product-img">
+          ${p.badge ? `<span class="product-badge ${badgeClass(p.badge)}">${escapeHtml(p.badge)}</span>` : ''}
+          <img src="${escapeHtml(p.image_url||'')}" alt="${escapeHtml(p.name)}" loading="lazy" />
+          <div class="quick-add">Zobacz dywan →</div>
+        </div>
+        <div class="product-name">${escapeHtml(p.name)}</div>
+        <div class="product-dim">${escapeHtml(p.dimensions||'')}</div>
+        <div class="product-price">${fmtPrice(p.price_cents)}</div>
+      </a>
+    `).join('');
+  } catch(e) {
+    console.error('Failed to load products', e);
+  }
+
   const products = Array.from(document.querySelectorAll('#productGrid .product'));
   const counter = document.getElementById('prodCount');
   const noResults = document.getElementById('noResults');
