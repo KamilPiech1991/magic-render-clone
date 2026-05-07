@@ -117,12 +117,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .hero-bg{
   position:absolute;
-  inset:-10% 0 -10% 0;
+  inset:-20% 0 -20% 0;
   background-image:url('/hero-rug.jpg?v=2026050701');
   background-size:cover;
   background-position:center 45%;
   will-change:transform;
-  transition:transform .1s linear;
 }
 .hero-bg::after{
   content:"";
@@ -1133,9 +1132,9 @@ const editorialCards = document.querySelectorAll('.edit-card[data-parallax]');
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
 
-  // Hero parallax
+  // Hero parallax (jedyna animacja w hero)
   if (y < window.innerHeight) {
-    heroBg.style.transform = `translate3d(0, ${y * 0.7}px, 0) scale(1.15)`;
+    heroBg.style.transform = `translate3d(0, ${y * 0.4}px, 0)`;
   }
 
   // Story image parallax — only when section is in viewport
