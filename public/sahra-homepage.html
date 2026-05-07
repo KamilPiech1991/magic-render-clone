@@ -1235,5 +1235,30 @@ document.querySelectorAll('section > *, .product, .edit-card').forEach(el=>{
 </script>
 <script src="/sahra-cart-bridge.js"></script>
 <script src="/sahra-mobile-menu.js"></script>
+<script>
+(function(){
+  const track = document.getElementById('bsTrack');
+  const prev = document.getElementById('bsPrev');
+  const next = document.getElementById('bsNext');
+  if(!track || !prev || !next) return;
+  function step(){
+    const card = track.querySelector('.product');
+    if(!card) return 320;
+    const style = getComputedStyle(track);
+    const gap = parseInt(style.columnGap || style.gap || 32, 10) || 32;
+    return card.getBoundingClientRect().width + gap;
+  }
+  function update(){
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+  prev.addEventListener('click', () => track.scrollBy({left: -step(), behavior:'smooth'}));
+  next.addEventListener('click', () => track.scrollBy({left:  step(), behavior:'smooth'}));
+  track.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  setTimeout(update, 300);
+})();
+</script>
 </body>
 </html>
