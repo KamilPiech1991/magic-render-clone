@@ -173,6 +173,22 @@
   padding:60px 0;text-align:center;color:var(--sahra-muted);
   font-size:14px;letter-spacing:.05em;
 }
+/* pagination */
+.pagination{
+  display:flex;justify-content:center;align-items:center;gap:6px;
+  margin:48px 0 0;flex-wrap:wrap;
+}
+.pagination button{
+  min-width:38px;height:38px;padding:0 12px;
+  border:1px solid var(--sahra-line);background:transparent;
+  color:var(--sahra-ink);font-family:inherit;font-size:13px;
+  letter-spacing:.05em;cursor:pointer;border-radius:2px;
+  transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.pagination button:hover:not(:disabled){background:var(--sahra-ink);color:var(--sahra-cream);border-color:var(--sahra-ink)}
+.pagination button.is-active{background:var(--sahra-ink);color:var(--sahra-cream);border-color:var(--sahra-ink);font-weight:600}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+.pagination .pg-ellipsis{padding:0 6px;color:var(--sahra-muted);font-size:13px}
 @keyframes shopFadeIn{
   from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:translateY(0)}
