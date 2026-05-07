@@ -484,6 +484,10 @@
   const fDimMax = document.getElementById('fDimMax');
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
   const chipsBox = document.getElementById('activeChips');
+  const pagBox = document.getElementById('pagination');
+  const PAGE_SIZE = 6;
+  let currentPage = 1;
+  let visibleData = [];
 
   const X_SVG = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M1 1l8 8M9 1l-8 8"/></svg>';
 
@@ -514,11 +518,12 @@
       if(show && !isNaN(dMin) && d.width < dMin) show = false;
       if(show && !isNaN(dMax) && d.width > dMax) show = false;
       if(show && cats.length && !cats.includes(d.cat)) show = false;
-      d.el.style.display = show ? '' : 'none';
+      d.matches = show;
       if(show) n++;
     });
     counter.textContent = n;
     noResults.style.display = n === 0 ? 'block' : 'none';
+    currentPage = 1;
     sortGrid();
     renderChips();
   }
@@ -575,7 +580,59 @@
       }
     });
     sorted.forEach(d => grid.appendChild(d.el));
+    visibleData = sorted.filter(d => d.matches !== false);
+    renderPage();
+  }
+
+  function renderPage(){
+    const totalPages = Math.max(1, Math.ceil(visibleData.length / PAGE_SIZE));
+    if(currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+    data.forEach(d => { d.el.style.display = 'none'; });
+    visibleData.forEach((d, i) => {
+      d.el.style.display = (i >= start && i < end) ? '' : 'none';
+    });
+    renderPagination(totalPages);
     animateVisible();
+  }
+
+  function renderPagination(totalPages){
+    pagBox.innerHTML = '';
+    if(totalPages <= 1) return;
+    const mkBtn = (label, page, opts={}) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = label;
+      if(opts.active) b.classList.add('is-active');
+      if(opts.disabled) b.disabled = true;
+      if(opts.aria) b.setAttribute('aria-label', opts.aria);
+      b.addEventListener('click', () => {
+        if(page < 1 || page > totalPages || page === currentPage) return;
+        currentPage = page;
+        renderPage();
+        const top = document.querySelector('.shop-main');
+        if(top) top.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+      return b;
+    };
+    pagBox.appendChild(mkBtn('‹', currentPage-1, {disabled: currentPage===1, aria:'Poprzednia strona'}));
+    const pages = [];
+    for(let i=1;i<=totalPages;i++){
+      if(i===1 || i===totalPages || Math.abs(i-currentPage)<=1) pages.push(i);
+      else if(pages[pages.length-1] !== '…') pages.push('…');
+    }
+    pages.forEach(p => {
+      if(p === '…'){
+        const s = document.createElement('span');
+        s.className = 'pg-ellipsis';
+        s.textContent = '…';
+        pagBox.appendChild(s);
+      } else {
+        pagBox.appendChild(mkBtn(String(p), p, {active: p===currentPage}));
+      }
+    });
+    pagBox.appendChild(mkBtn('›', currentPage+1, {disabled: currentPage===totalPages, aria:'Następna strona'}));
   }
 
   let animTimer;
@@ -594,7 +651,10 @@
 
   [fName,fPriceMin,fPriceMax,fDimMin,fDimMax].forEach(i=>i.addEventListener('input', apply));
   collChecks.forEach(c=>c.addEventListener('change', apply));
-  fSort.addEventListener('change', sortGrid);
+  fSort.addEventListener('change', () => { currentPage = 1; sortGrid(); });
+
+  // initial render
+  apply();
 
   document.getElementById('resetFilters').addEventListener('click', ()=>{
     fName.value=''; fPriceMin.value=''; fPriceMax.value='';
