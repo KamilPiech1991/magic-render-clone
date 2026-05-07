@@ -320,7 +320,8 @@
       <div class="filter-label">Kolekcja</div>
       <div class="color-list" id="fCollectionList">
         <label><input type="checkbox" value="Beni Mrirt"> Beni Mrirt</label>
-        <label><input type="checkbox" value="Morocco"> Morocco Color</label>
+        <label><input type="checkbox" value="Morocco Color"> Morocco Color</label>
+        <label><input type="checkbox" value="Taznakht"> Taznakht</label>
       </div>
     </div>
   </aside>
@@ -333,96 +334,6 @@
     </div>
     <div class="active-chips" id="activeChips"></div>
     <div class="products" id="productGrid">
-    <a href="/produkt/mistral" target="_top" class="product" data-cat="Beni Mrirt" data-color="Wielokolorowy">
-      <div class="product-img">
-        <span class="product-badge">Nowość</span>
-        <img src="/products/mistral-4.jpg" alt="Beni Mrirt — Mistral" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Mistral</div>
-      <div class="product-dim">217 × 173 cm</div>
-      <div class="product-price">5 800 zł</div>
-    </a>
-    <a href="/produkt/amber" target="_top" class="product" data-cat="Beni Mrirt" data-color="Brąz / Bursztyn">
-      <div class="product-img">
-        
-        <img src="/products/amber-1.jpg" alt="Beni Mrirt — Amber" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Amber</div>
-      <div class="product-dim">230 × 147 cm</div>
-      <div class="product-price">5 200 zł</div>
-    </a>
-    <a href="/produkt/nomadea" target="_top" class="product" data-cat="Beni Mrirt" data-color="Wielokolorowy">
-      <div class="product-img">
-        <span class="product-badge limited">Limitowany</span>
-        <img src="/products/mistral-1.jpg" alt="Beni Mrirt — Nomadea" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Nomadea</div>
-      <div class="product-dim">165 × 112 cm</div>
-      <div class="product-price">3 900 zł</div>
-    </a>
-    <a href="/produkt/atlas-rhombe" target="_top" class="product" data-cat="Beni Mrirt" data-color="Beż / Krem">
-      <div class="product-img">
-        
-        <img src="/products/amber-1.jpg" alt="Beni Mrirt — Atlas Rhombe" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Atlas Rhombe</div>
-      <div class="product-dim">268 × 160 cm</div>
-      <div class="product-price">6 400 zł</div>
-    </a>
-    <a href="/produkt/latte" target="_top" class="product" data-cat="Beni Mrirt" data-color="Krem">
-      <div class="product-img">
-        
-        <img src="/products/mistral-7.jpg" alt="Beni Mrirt — Latte" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Latte</div>
-      <div class="product-dim">308 × 200 cm</div>
-      <div class="product-price">8 200 zł</div>
-    </a>
-    <a href="/produkt/coral-lines" target="_top" class="product" data-cat="Beni Mrirt" data-color="Koral">
-      <div class="product-img">
-        
-        <img src="/products/mistral-2.jpg" alt="Beni Mrirt — Coral Lines" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Coral Lines</div>
-      <div class="product-dim">205 × 168 cm</div>
-      <div class="product-price">5 100 zł</div>
-    </a>
-    <a href="/produkt/rimal" target="_top" class="product" data-cat="Beni Mrirt" data-color="Wielokolorowy">
-      <div class="product-img">
-        <span class="product-badge">Bestseller</span>
-        <img src="/products/mistral-5.jpg" alt="Beni Mrirt — Rimal" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Rimal</div>
-      <div class="product-dim">350 × 252 cm</div>
-      <div class="product-price">9 800 zł</div>
-    </a>
-    <a href="/produkt/atelier-noir" target="_top" class="product" data-cat="Beni Mrirt" data-color="Czerń / Beż">
-      <div class="product-img">
-        
-        <img src="/products/mistral-3.jpg" alt="Beni Mrirt — Atelier Noir" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Beni Mrirt — Atelier Noir</div>
-      <div class="product-dim">253 × 160 cm</div>
-      <div class="product-price">6 700 zł</div>
-    </a>
-    <a href="/produkt/morocco-color" target="_top" class="product" data-cat="Morocco" data-color="Wielokolorowy">
-      <div class="product-img">
-        <span class="product-badge">Nowość</span>
-        <img src="/products/mistral-6.jpg" alt="Morocco Color" loading="lazy" />
-        <div class="quick-add">Zobacz dywan →</div>
-      </div>
-      <div class="product-name">Morocco Color</div>
-      <div class="product-dim">292 × 208 cm</div>
-      <div class="product-price">7 900 zł</div>
-    </a>
     </div>
     <div class="no-results" id="noResults" style="display:none">Brak produktów spełniających kryteria.</div>
     <nav class="pagination" id="pagination" aria-label="Paginacja produktów"></nav>
@@ -471,7 +382,34 @@
 </footer>
 
 <script>
-(function(){
+(async function(){
+  const SUPABASE_URL = 'https://njfvdiggggawmwvvrqce.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qZnZkaWdnZ2dhd213dnZycWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MjY5OTcsImV4cCI6MjA5MjIwMjk5N30.UFt1XmU0w3Zbn3L-uo5jmUYrYxEhvB-aLHHMLIoUj5o';
+  const gridEl = document.getElementById('productGrid');
+  function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function fmtPrice(c){ return (c/100).toLocaleString('pl-PL',{maximumFractionDigits:0}) + ' zł'; }
+  function badgeClass(b){ return /limit/i.test(b||'') ? 'limited' : ''; }
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/products?active=eq.true&order=display_order.asc&select=slug,name,dimensions,price_cents,badge,collection,color,image_url', {
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer '+SUPABASE_KEY }
+    });
+    const items = await res.json();
+    gridEl.innerHTML = items.map(p => `
+      <a href="/produkt/${encodeURIComponent(p.slug)}" target="_top" class="product" data-cat="${escapeHtml(p.collection)}" data-color="${escapeHtml(p.color||'')}">
+        <div class="product-img">
+          ${p.badge ? `<span class="product-badge ${badgeClass(p.badge)}">${escapeHtml(p.badge)}</span>` : ''}
+          <img src="${escapeHtml(p.image_url||'')}" alt="${escapeHtml(p.name)}" loading="lazy" />
+          <div class="quick-add">Zobacz dywan →</div>
+        </div>
+        <div class="product-name">${escapeHtml(p.name)}</div>
+        <div class="product-dim">${escapeHtml(p.dimensions||'')}</div>
+        <div class="product-price">${fmtPrice(p.price_cents)}</div>
+      </a>
+    `).join('');
+  } catch(e) {
+    console.error('Failed to load products', e);
+  }
+
   const products = Array.from(document.querySelectorAll('#productGrid .product'));
   const counter = document.getElementById('prodCount');
   const noResults = document.getElementById('noResults');
