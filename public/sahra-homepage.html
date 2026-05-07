@@ -336,6 +336,51 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   max-width:1440px;margin:0 auto;
   display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
 }
+/* Bestsellers carousel */
+.bestsellers .products-carousel{
+  position:relative;max-width:1440px;margin:0 auto;
+}
+.bestsellers .products-carousel .products{
+  display:flex;gap:32px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 4px 24px;
+  scrollbar-width:none;
+}
+.bestsellers .products-carousel .products::-webkit-scrollbar{display:none}
+.bestsellers .products-carousel .product{
+  flex:0 0 calc((100% - 32px * 3) / 4);
+  scroll-snap-align:start;
+}
+.carousel-btn{
+  position:absolute;top:38%;transform:translateY(-50%);
+  width:48px;height:48px;border-radius:50%;
+  background:var(--sahra-cream);color:var(--sahra-black);
+  border:1px solid var(--sahra-black);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:5;
+  transition:background .3s var(--ease),color .3s var(--ease);
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+}
+.carousel-btn:hover{background:var(--sahra-black);color:var(--sahra-cream)}
+.carousel-btn svg{width:18px;height:18px}
+.carousel-btn.prev{left:-22px}
+.carousel-btn.next{right:-22px}
+.carousel-btn:disabled{opacity:.3;cursor:not-allowed}
+@media (max-width:1100px){
+  .bestsellers .products-carousel .product{flex:0 0 calc((100% - 32px * 2) / 3)}
+  .carousel-btn.prev{left:-8px}
+  .carousel-btn.next{right:-8px}
+}
+@media (max-width:768px){
+  .bestsellers .products-carousel .product{flex:0 0 calc((100% - 16px) / 2)}
+  .bestsellers .products-carousel .products{gap:16px}
+  .carousel-btn{width:40px;height:40px}
+}
+@media (max-width:520px){
+  .bestsellers .products-carousel .product{flex:0 0 78%}
+}
 .product{position:relative;cursor:pointer}
 .product-img{
   aspect-ratio:4/5;overflow:hidden;
@@ -923,7 +968,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
     </a>
   </div>
-  <div class="products">
+  <div class="products-carousel">
+    <button type="button" class="carousel-btn prev" id="bsPrev" aria-label="Poprzednie">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="products" id="bsTrack">
     <a href="#" class="product">
       <div class="product-img">
         <span class="product-badge">Nowość</span>
@@ -965,6 +1014,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
       <div class="product-dim">Beni Mrirt · 253 × 160 cm</div>
       <div class="product-price">6 400 zł</div>
     </a>
+  </div>
+    <button type="button" class="carousel-btn next" id="bsNext" aria-label="Następne">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
   </div>
 </section>
 
@@ -1182,5 +1235,30 @@ document.querySelectorAll('section > *, .product, .edit-card').forEach(el=>{
 </script>
 <script src="/sahra-cart-bridge.js"></script>
 <script src="/sahra-mobile-menu.js"></script>
+<script>
+(function(){
+  const track = document.getElementById('bsTrack');
+  const prev = document.getElementById('bsPrev');
+  const next = document.getElementById('bsNext');
+  if(!track || !prev || !next) return;
+  function step(){
+    const card = track.querySelector('.product');
+    if(!card) return 320;
+    const style = getComputedStyle(track);
+    const gap = parseInt(style.columnGap || style.gap || 32, 10) || 32;
+    return card.getBoundingClientRect().width + gap;
+  }
+  function update(){
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+  prev.addEventListener('click', () => track.scrollBy({left: -step(), behavior:'smooth'}));
+  next.addEventListener('click', () => track.scrollBy({left:  step(), behavior:'smooth'}));
+  track.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  setTimeout(update, 300);
+})();
+</script>
 </body>
 </html>
