@@ -309,11 +309,10 @@
 
     <div class="filter-block">
       <div class="filter-label">Wymiary (cm)</div>
-      <div class="range-row">
-        <input type="number" id="fDimMin" placeholder="szer. od" min="0" />
-        <input type="number" id="fDimMax" placeholder="szer. do" min="0" />
+      <div class="color-list" id="fDimList">
+        <label><input type="radio" name="fDim" value="lte250"> do 2,5 m</label>
+        <label><input type="radio" name="fDim" value="gt250"> powyżej 2,5 m</label>
       </div>
-      <div class="range-hint">Szerokość: 112 — 350 cm</div>
     </div>
 
     <div class="filter-block">
@@ -419,8 +418,7 @@
   const fSort = document.getElementById('fSort');
   const fPriceMin = document.getElementById('fPriceMin');
   const fPriceMax = document.getElementById('fPriceMax');
-  const fDimMin = document.getElementById('fDimMin');
-  const fDimMax = document.getElementById('fDimMax');
+  const fDimRadios = document.querySelectorAll('#fDimList input[type="radio"]');
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
   const chipsBox = document.getElementById('activeChips');
   const pagBox = document.getElementById('pagination');
@@ -445,8 +443,7 @@
     const q = (fName.value||'').trim().toLowerCase();
     const pMin = parseInt(fPriceMin.value,10);
     const pMax = parseInt(fPriceMax.value,10);
-    const dMin = parseInt(fDimMin.value,10);
-    const dMax = parseInt(fDimMax.value,10);
+    const dimSel = Array.from(fDimRadios).find(r=>r.checked)?.value || '';
     const cats = Array.from(collChecks).filter(c=>c.checked).map(c=>c.value);
     let n = 0;
     data.forEach(d => {
@@ -454,8 +451,8 @@
       if(q && !d.name.includes(q)) show = false;
       if(show && !isNaN(pMin) && d.price < pMin) show = false;
       if(show && !isNaN(pMax) && d.price > pMax) show = false;
-      if(show && !isNaN(dMin) && d.width < dMin) show = false;
-      if(show && !isNaN(dMax) && d.width > dMax) show = false;
+      if(show && dimSel === 'lte250' && !(d.width <= 250)) show = false;
+      if(show && dimSel === 'gt250' && !(d.width > 250)) show = false;
       if(show && cats.length && !cats.includes(d.cat)) show = false;
       d.matches = show;
       if(show) n++;
@@ -485,10 +482,10 @@
       const lbl = 'Cena: '+(pMin||'0')+'–'+(pMax||'∞')+' zł';
       chipsBox.appendChild(makeChip(lbl, ()=>{ fPriceMin.value=''; fPriceMax.value=''; apply(); }));
     }
-    const dMin = fDimMin.value, dMax = fDimMax.value;
-    if(dMin || dMax){
-      const lbl = 'Szer: '+(dMin||'0')+'–'+(dMax||'∞')+' cm';
-      chipsBox.appendChild(makeChip(lbl, ()=>{ fDimMin.value=''; fDimMax.value=''; apply(); }));
+    const dimChecked = Array.from(fDimRadios).find(r=>r.checked);
+    if(dimChecked){
+      const lbl = dimChecked.value === 'lte250' ? 'Wymiar: do 2,5 m' : 'Wymiar: powyżej 2,5 m';
+      chipsBox.appendChild(makeChip(lbl, ()=>{ dimChecked.checked=false; apply(); }));
     }
     Array.from(collChecks).filter(c=>c.checked).forEach(c=>{
       chipsBox.appendChild(makeChip(c.value, ()=>{ c.checked=false; apply(); }));
@@ -499,7 +496,7 @@
       clr.textContent = 'Wyczyść wszystkie';
       clr.addEventListener('click', ()=>{
         fName.value=''; fPriceMin.value=''; fPriceMax.value='';
-        fDimMin.value=''; fDimMax.value='';
+        fDimRadios.forEach(r=>r.checked=false);
         collChecks.forEach(c=>c.checked=false);
         apply();
       });
@@ -588,7 +585,8 @@
     }, 500);
   }
 
-  [fName,fPriceMin,fPriceMax,fDimMin,fDimMax].forEach(i=>i.addEventListener('input', apply));
+  [fName,fPriceMin,fPriceMax].forEach(i=>i.addEventListener('input', apply));
+  fDimRadios.forEach(r=>r.addEventListener('change', apply));
   collChecks.forEach(c=>c.addEventListener('change', apply));
   fSort.addEventListener('change', () => { currentPage = 1; sortGrid(); });
 
@@ -597,7 +595,7 @@
 
   document.getElementById('resetFilters').addEventListener('click', ()=>{
     fName.value=''; fPriceMin.value=''; fPriceMax.value='';
-    fDimMin.value=''; fDimMax.value='';
+    fDimRadios.forEach(r=>r.checked=false);
     collChecks.forEach(c=>c.checked=false);
     fSort.value='newest';
     apply();
