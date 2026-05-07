@@ -9,7 +9,11 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ZwrotyRouteImport } from './routes/zwroty'
 import { Route as SklepRouteImport } from './routes/sklep'
+import { Route as ReklamacjeRouteImport } from './routes/reklamacje'
+import { Route as RegulaminRouteImport } from './routes/regulamin'
+import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
 import { Route as ONasRouteImport } from './routes/o-nas'
 import { Route as KoszykRouteImport } from './routes/koszyk'
 import { Route as KontaktRouteImport } from './routes/kontakt'
@@ -18,9 +22,29 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ZamowienieIdRouteImport } from './routes/zamowienie.$id'
 import { Route as ProduktIdRouteImport } from './routes/produkt.$id'
 
+const ZwrotyRoute = ZwrotyRouteImport.update({
+  id: '/zwroty',
+  path: '/zwroty',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SklepRoute = SklepRouteImport.update({
   id: '/sklep',
   path: '/sklep',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReklamacjeRoute = ReklamacjeRouteImport.update({
+  id: '/reklamacje',
+  path: '/reklamacje',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegulaminRoute = RegulaminRouteImport.update({
+  id: '/regulamin',
+  path: '/regulamin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
+  id: '/polityka-prywatnosci',
+  path: '/polityka-prywatnosci',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ONasRoute = ONasRouteImport.update({
@@ -65,7 +89,11 @@ export interface FileRoutesByFullPath {
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
   '/o-nas': typeof ONasRoute
+  '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/regulamin': typeof RegulaminRoute
+  '/reklamacje': typeof ReklamacjeRoute
   '/sklep': typeof SklepRoute
+  '/zwroty': typeof ZwrotyRoute
   '/produkt/$id': typeof ProduktIdRoute
   '/zamowienie/$id': typeof ZamowienieIdRoute
 }
@@ -75,7 +103,11 @@ export interface FileRoutesByTo {
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
   '/o-nas': typeof ONasRoute
+  '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/regulamin': typeof RegulaminRoute
+  '/reklamacje': typeof ReklamacjeRoute
   '/sklep': typeof SklepRoute
+  '/zwroty': typeof ZwrotyRoute
   '/produkt/$id': typeof ProduktIdRoute
   '/zamowienie/$id': typeof ZamowienieIdRoute
 }
@@ -86,7 +118,11 @@ export interface FileRoutesById {
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
   '/o-nas': typeof ONasRoute
+  '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/regulamin': typeof RegulaminRoute
+  '/reklamacje': typeof ReklamacjeRoute
   '/sklep': typeof SklepRoute
+  '/zwroty': typeof ZwrotyRoute
   '/produkt/$id': typeof ProduktIdRoute
   '/zamowienie/$id': typeof ZamowienieIdRoute
 }
@@ -98,7 +134,11 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/koszyk'
     | '/o-nas'
+    | '/polityka-prywatnosci'
+    | '/regulamin'
+    | '/reklamacje'
     | '/sklep'
+    | '/zwroty'
     | '/produkt/$id'
     | '/zamowienie/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -108,7 +148,11 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/koszyk'
     | '/o-nas'
+    | '/polityka-prywatnosci'
+    | '/regulamin'
+    | '/reklamacje'
     | '/sklep'
+    | '/zwroty'
     | '/produkt/$id'
     | '/zamowienie/$id'
   id:
@@ -118,7 +162,11 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/koszyk'
     | '/o-nas'
+    | '/polityka-prywatnosci'
+    | '/regulamin'
+    | '/reklamacje'
     | '/sklep'
+    | '/zwroty'
     | '/produkt/$id'
     | '/zamowienie/$id'
   fileRoutesById: FileRoutesById
@@ -129,18 +177,50 @@ export interface RootRouteChildren {
   KontaktRoute: typeof KontaktRoute
   KoszykRoute: typeof KoszykRoute
   ONasRoute: typeof ONasRoute
+  PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
+  RegulaminRoute: typeof RegulaminRoute
+  ReklamacjeRoute: typeof ReklamacjeRoute
   SklepRoute: typeof SklepRoute
+  ZwrotyRoute: typeof ZwrotyRoute
   ProduktIdRoute: typeof ProduktIdRoute
   ZamowienieIdRoute: typeof ZamowienieIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/zwroty': {
+      id: '/zwroty'
+      path: '/zwroty'
+      fullPath: '/zwroty'
+      preLoaderRoute: typeof ZwrotyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sklep': {
       id: '/sklep'
       path: '/sklep'
       fullPath: '/sklep'
       preLoaderRoute: typeof SklepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reklamacje': {
+      id: '/reklamacje'
+      path: '/reklamacje'
+      fullPath: '/reklamacje'
+      preLoaderRoute: typeof ReklamacjeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regulamin': {
+      id: '/regulamin'
+      path: '/regulamin'
+      fullPath: '/regulamin'
+      preLoaderRoute: typeof RegulaminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polityka-prywatnosci': {
+      id: '/polityka-prywatnosci'
+      path: '/polityka-prywatnosci'
+      fullPath: '/polityka-prywatnosci'
+      preLoaderRoute: typeof PolitykaPrywatnosciRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/o-nas': {
@@ -201,10 +281,23 @@ const rootRouteChildren: RootRouteChildren = {
   KontaktRoute: KontaktRoute,
   KoszykRoute: KoszykRoute,
   ONasRoute: ONasRoute,
+  PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
+  RegulaminRoute: RegulaminRoute,
+  ReklamacjeRoute: ReklamacjeRoute,
   SklepRoute: SklepRoute,
+  ZwrotyRoute: ZwrotyRoute,
   ProduktIdRoute: ProduktIdRoute,
   ZamowienieIdRoute: ZamowienieIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
