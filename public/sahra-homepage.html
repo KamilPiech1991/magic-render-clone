@@ -829,6 +829,42 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
     border-bottom:9px solid transparent;
     border-left:12px solid var(--sahra-red);
   }
+
+  .faq-section{padding:120px 48px;background:var(--sahra-paper)}
+  .faq-section .section-header-text{max-width:1440px;margin:0 auto 64px}
+  .faq-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  .faq-item{background:var(--sahra-cream);border:1px solid var(--sahra-line);border-radius:2px;overflow:hidden}
+  .faq-question{
+    width:100%;display:flex;align-items:center;justify-content:space-between;
+    padding:24px 28px;font-family:var(--font-body);font-size:15px;font-weight:500;
+    color:var(--sahra-ink);letter-spacing:.02em;text-align:left;background:none;border:none;cursor:pointer;
+    transition:color .3s var(--ease);
+  }
+  .faq-question:hover{color:var(--sahra-red)}
+  .faq-question svg{width:18px;height:18px;flex-shrink:0;transition:transform .4s var(--ease);color:var(--sahra-muted)}
+  .faq-item.is-open .faq-question svg{transform:rotate(180deg);color:var(--sahra-red)}
+  .faq-answer{
+    max-height:0;overflow:hidden;
+    transition:max-height .5s var(--ease),padding .5s var(--ease);
+    padding:0 28px;
+  }
+  .faq-item.is-open .faq-answer{
+    max-height:800px;
+    padding:0 28px 28px;
+  }
+  .faq-answer p,
+  .faq-answer li{
+    font-family:var(--font-body);font-size:15px;line-height:1.7;color:var(--sahra-ink);
+  }
+  .faq-answer ul{margin:12px 0 12px 18px}
+  .faq-answer li{margin-bottom:8px}
+  .faq-answer p + p{margin-top:12px}
+}
+@media (max-width: 768px){
+  .faq-section{padding:80px 24px}
+  .faq-question{padding:18px 20px;font-size:14px}
+  .faq-answer{padding:0 20px}
+  .faq-item.is-open .faq-answer{padding:0 20px 20px}
 }
 </style>
 <style>
@@ -1101,7 +1137,104 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
       <input type="email" placeholder="Twój e-mail" required />
       <button type="submit">Zapisz się</button>
     </form>
-    <div class="newsletter-consent">Zapisując się, akceptujesz naszą politykę prywatności.</div>
+  <div class="newsletter-consent">Zapisując się, akceptujesz naszą politykę prywatności.</div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="section-header-text">
+    <small>FAQ</small>
+    <h2>Najczęściej zadawane <em>pytania</em>.</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Jak wybrać idealny dywan?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Jaki efekt chcesz uzyskać we wnętrzu?</p>
+        <ul>
+          <li>Duży dywan jest centralnym elementem i łączy strefę wypoczynkową w całość. Możesz się na nim położyć i … po prostu zostać.</li>
+          <li>Mniejszy wprowadza lekkość i wydziela przestrzeń, pomaga też często ogrzać stopy, siedząc na kanapie.</li>
+        </ul>
+        <p>W salonie najlepiej, jeśli dywan wystaje za narożnik ok. 20–30 cm. Najważniejsze: ma pasować do Ciebie i Twojego wnętrza.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Jak dobrać kolor dywanu?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Kolor dywanu może zmienić wszystko.</p>
+        <ul>
+          <li>W kolorowym wnętrzu wybierz odcień, który chcesz podkreślić.</li>
+          <li>Możesz zagrać kontrastem — ze ścianą lub sofą.</li>
+          <li>Kremowy kolor eksponuje to, co już jest w środku.</li>
+          <li>Wybierz taki, który po prostu lubisz.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Co oznacza, że dywan jest Beni Mrirt?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>To najbardziej luksusowe dywany marokańskie. Powstają ręcznie z bardzo gęsto tkanej, najwyższej jakości wyselekcjonowanej wełny. Proces jest długi i pracochłonny — każdy dywan przechodzi przez wiele etapów pracy. Efekt to wyjątkowa gęstość, miękkość i trwałość.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Jak dbać o dywan?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <ul>
+          <li>Odkurzaj regularnie na niskiej mocy.</li>
+          <li>Plamy usuwaj od razu wodą i delikatną ściereczką.</li>
+          <li>Latem chroń przed mocnym słońcem na powietrzu.</li>
+          <li>Zimą możesz odświeżyć go na śniegu.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Czy mogę zwrócić dywan?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Tak. Masz 14 dni na zwrot bez podania przyczyny. Wyjątek: realizacje na zamówienie.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Czy można zobaczyć dywan przed zakupem?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Tak. W Warszawie można umówić się na spotkanie — zobaczyć i dotknąć.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Czy można zamówić prezentację w domu?
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Pracujemy nad taką usługą. Jeśli jesteś zainteresowany, napisz do nas.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        Dostawa i koszty
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer">
+        <p>Dostawa dywanów jest bezpłatna. Wysyłka realizowana jest do 6 dni roboczych.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1259,6 +1392,27 @@ document.querySelectorAll('section > *, .product, .edit-card').forEach(el=>{
   window.addEventListener('resize', update);
   update();
   setTimeout(update, 300);
+})();
+</script>
+<script>
+(function(){
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    if(!btn) return;
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      items.forEach(i => {
+        i.classList.remove('is-open');
+        const b = i.querySelector('.faq-question');
+        if(b) b.setAttribute('aria-expanded', 'false');
+      });
+      if(!wasOpen){
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 })();
 </script>
 </body>
