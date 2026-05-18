@@ -332,6 +332,55 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .section-link:hover{color:var(--sahra-red);border-color:var(--sahra-red);gap:16px}
 
+/* FAQ */
+.faq-section{padding:140px 48px;background:var(--sahra-paper)}
+.faq-section .section-header{max-width:1100px;margin:0 auto 64px}
+.faq-list{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{
+  background:var(--sahra-cream);
+  border:1px solid var(--sahra-line);
+  border-radius:2px;overflow:hidden;
+  transition:border-color .3s var(--ease), background .3s var(--ease);
+}
+.faq-item.is-open{border-color:var(--sahra-ink)}
+.faq-question{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:28px 32px;font-family:var(--font-display);font-size:20px;font-weight:300;
+  color:var(--sahra-ink);letter-spacing:-.005em;text-align:left;
+  background:none;border:none;cursor:pointer;
+  transition:color .3s var(--ease);
+}
+.faq-question:hover{color:var(--sahra-red)}
+.faq-question svg{
+  width:22px;height:22px;flex-shrink:0;
+  transition:transform .4s var(--ease),color .3s var(--ease);
+  color:var(--sahra-muted);
+}
+.faq-item.is-open .faq-question svg{transform:rotate(180deg);color:var(--sahra-red)}
+.faq-answer{
+  max-height:0;overflow:hidden;
+  transition:max-height .5s var(--ease), padding .4s var(--ease);
+  padding:0 32px;
+}
+.faq-item.is-open .faq-answer{
+  max-height:1000px;
+  padding:0 32px 28px;
+}
+.faq-answer p,
+.faq-answer li{
+  font-family:var(--font-body);font-size:15px;line-height:1.75;color:var(--sahra-ink);
+}
+.faq-answer ul{margin:10px 0 10px 20px}
+.faq-answer li{margin-bottom:8px}
+.faq-answer p + p,
+.faq-answer ul + p{margin-top:12px}
+@media (max-width: 900px){
+  .faq-section{padding:96px 32px}
+  .faq-question{font-size:18px;padding:22px 24px}
+  .faq-answer{padding:0 24px}
+  .faq-item.is-open .faq-answer{padding:0 24px 24px}
+}
+
 .products{
   max-width:1440px;margin:0 auto;
   display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
