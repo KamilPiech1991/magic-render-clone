@@ -15,6 +15,7 @@ import { Route as ReklamacjeRouteImport } from './routes/reklamacje'
 import { Route as RegulaminRouteImport } from './routes/regulamin'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
 import { Route as ONasRouteImport } from './routes/o-nas'
+import { Route as NaZamowienieRouteImport } from './routes/na-zamowienie'
 import { Route as KoszykRouteImport } from './routes/koszyk'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -50,6 +51,11 @@ const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
 const ONasRoute = ONasRouteImport.update({
   id: '/o-nas',
   path: '/o-nas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaZamowienieRoute = NaZamowienieRouteImport.update({
+  id: '/na-zamowienie',
+  path: '/na-zamowienie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KoszykRoute = KoszykRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
+  '/na-zamowienie': typeof NaZamowienieRoute
   '/o-nas': typeof ONasRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/regulamin': typeof RegulaminRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
+  '/na-zamowienie': typeof NaZamowienieRoute
   '/o-nas': typeof ONasRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/regulamin': typeof RegulaminRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/kontakt': typeof KontaktRoute
   '/koszyk': typeof KoszykRoute
+  '/na-zamowienie': typeof NaZamowienieRoute
   '/o-nas': typeof ONasRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/regulamin': typeof RegulaminRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/kontakt'
     | '/koszyk'
+    | '/na-zamowienie'
     | '/o-nas'
     | '/polityka-prywatnosci'
     | '/regulamin'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/kontakt'
     | '/koszyk'
+    | '/na-zamowienie'
     | '/o-nas'
     | '/polityka-prywatnosci'
     | '/regulamin'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/kontakt'
     | '/koszyk'
+    | '/na-zamowienie'
     | '/o-nas'
     | '/polityka-prywatnosci'
     | '/regulamin'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   KontaktRoute: typeof KontaktRoute
   KoszykRoute: typeof KoszykRoute
+  NaZamowienieRoute: typeof NaZamowienieRoute
   ONasRoute: typeof ONasRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
   RegulaminRoute: typeof RegulaminRoute
@@ -230,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ONasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/na-zamowienie': {
+      id: '/na-zamowienie'
+      path: '/na-zamowienie'
+      fullPath: '/na-zamowienie'
+      preLoaderRoute: typeof NaZamowienieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/koszyk': {
       id: '/koszyk'
       path: '/koszyk'
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   KontaktRoute: KontaktRoute,
   KoszykRoute: KoszykRoute,
+  NaZamowienieRoute: NaZamowienieRoute,
   ONasRoute: ONasRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
   RegulaminRoute: RegulaminRoute,
@@ -292,3 +313,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
