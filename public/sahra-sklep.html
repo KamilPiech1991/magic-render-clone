@@ -301,6 +301,7 @@
     <div class="filter-block">
       <div class="filter-label">Wymiary (cm)</div>
       <div class="color-list" id="fDimList">
+        <label><input type="radio" name="fDim" value="lte200"> do 2 m</label>
         <label><input type="radio" name="fDim" value="lte250"> do 2,5 m</label>
         <label><input type="radio" name="fDim" value="gt250"> powyżej 2,5 m</label>
       </div>
@@ -436,6 +437,7 @@
     data.forEach(d => {
       let show = true;
       if(q && !d.name.includes(q)) show = false;
+      if(show && dimSel === 'lte200' && !(d.width <= 200)) show = false;
       if(show && dimSel === 'lte250' && !(d.width <= 250)) show = false;
       if(show && dimSel === 'gt250' && !(d.width > 250)) show = false;
       if(show && cats.length && !cats.includes(d.cat)) show = false;
@@ -464,7 +466,9 @@
     if(q) chipsBox.appendChild(makeChip('Nazwa: '+q, ()=>{ fName.value=''; apply(); }));
     const dimChecked = Array.from(fDimRadios).find(r=>r.checked);
     if(dimChecked){
-      const lbl = dimChecked.value === 'lte250' ? 'Wymiar: do 2,5 m' : 'Wymiar: powyżej 2,5 m';
+      const lbl = dimChecked.value === 'lte200' ? 'Wymiar: do 2 m'
+        : dimChecked.value === 'lte250' ? 'Wymiar: do 2,5 m'
+        : 'Wymiar: powyżej 2,5 m';
       chipsBox.appendChild(makeChip(lbl, ()=>{ dimChecked.checked=false; apply(); }));
     }
     Array.from(collChecks).filter(c=>c.checked).forEach(c=>{
