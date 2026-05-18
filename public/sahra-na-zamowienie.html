@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dywan na zamówienie — Sahra Art</title>
+<meta name="description" content="Ręcznie tkany dywan tworzony specjalnie dla Ciebie. Wybierasz rozmiar, kolory i wzór. Współpraca z tkaczkami z gór Atlas. Realizacja 6–15 tygodni." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sahra-shared.css">
+
+<style>
+.custom-hero{padding:80px 48px 90px;background:linear-gradient(180deg,var(--sahra-cream) 0%,var(--sahra-paper) 100%);position:relative;overflow:hidden}
+.custom-hero-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.custom-hero-text small{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.custom-hero-text small::before{content:"";width:40px;height:1px;background:var(--sahra-red)}
+.custom-hero-text h1{font-family:var(--font-display);font-weight:300;font-size:clamp(44px,5.4vw,84px);line-height:1.02;letter-spacing:-.022em;margin-bottom:28px;color:var(--sahra-ink)}
+.custom-hero-text h1 em{font-style:italic;color:var(--sahra-red)}
+.custom-hero-text > p{font-family:var(--font-display);font-style:italic;font-size:21px;line-height:1.55;color:var(--sahra-muted);max-width:520px;margin-bottom:36px}
+.custom-hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.btn-large{padding:20px 48px;font-size:13px}
+.custom-hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:32px;border-top:1px solid var(--sahra-line);max-width:520px}
+.custom-hero-meta strong{display:block;font-family:var(--font-display);font-size:36px;font-weight:300;color:var(--sahra-red);font-style:italic;line-height:1;margin-bottom:8px}
+.custom-hero-meta span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sahra-muted)}
+.custom-hero-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sahra-sand)}
+.custom-hero-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.custom-hero-img:hover img{transform:scale(1.03)}
+.custom-hero-img::before{content:"";position:absolute;top:-1px;left:-1px;width:72px;height:72px;border-top:1px solid var(--sahra-red);border-left:1px solid var(--sahra-red);z-index:2}
+.custom-hero-img::after{content:"";position:absolute;bottom:-1px;right:-1px;width:72px;height:72px;border-bottom:1px solid var(--sahra-red);border-right:1px solid var(--sahra-red);z-index:2}
+.custom-hero-img .img-tag{position:absolute;bottom:18px;left:18px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--sahra-cream);background:rgba(10,10,10,.55);padding:6px 12px;backdrop-filter:blur(6px);z-index:3}
+
+.custom-intro{padding:110px 48px;background:var(--sahra-cream)}
+.custom-intro-inner{max-width:760px;margin:0 auto;text-align:center}
+.custom-intro small{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;margin-bottom:20px;display:block}
+.custom-intro h2{font-family:var(--font-display);font-size:clamp(34px,4vw,54px);font-weight:300;line-height:1.1;margin-bottom:28px;letter-spacing:-.015em}
+.custom-intro h2 em{font-style:italic;color:var(--sahra-red)}
+.custom-intro p{font-size:17px;line-height:1.8;color:var(--sahra-ink)}
+
+.custom-benefits{padding:120px 48px;background:var(--sahra-paper);border-top:1px solid var(--sahra-line);border-bottom:1px solid var(--sahra-line)}
+.custom-benefits-inner{max-width:1200px;margin:0 auto}
+.benefits-head{text-align:center;max-width:680px;margin:0 auto 72px}
+.benefits-head small{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;margin-bottom:20px;display:block}
+.benefits-head h2{font-family:var(--font-display);font-size:clamp(34px,4vw,52px);font-weight:300;line-height:1.1;margin-bottom:24px;letter-spacing:-.015em}
+.benefits-head h2 em{font-style:italic;color:var(--sahra-red)}
+.benefits-head p{font-size:16px;line-height:1.75;color:var(--sahra-muted)}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.benefit-card{padding:48px 36px;background:var(--sahra-cream);border:1px solid var(--sahra-line);transition:transform .4s var(--ease),border-color .3s var(--ease)}
+.benefit-card:hover{transform:translateY(-6px);border-color:var(--sahra-red)}
+.benefit-card .num{font-family:var(--font-display);font-size:52px;font-weight:300;color:var(--sahra-red);font-style:italic;line-height:1;margin-bottom:24px}
+.benefit-card h3{font-family:var(--font-display);font-size:26px;font-weight:500;margin-bottom:16px;letter-spacing:-.005em}
+.benefit-card p{font-size:14px;line-height:1.75;color:var(--sahra-muted)}
+
+.custom-choice{padding:120px 48px;max-width:1300px;margin:0 auto}
+.custom-choice-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:center}
+.choice-text small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.choice-text small::before{content:"";width:30px;height:1px;background:var(--sahra-red)}
+.choice-text h2{font-family:var(--font-display);font-size:clamp(34px,4vw,52px);font-weight:300;line-height:1.1;margin-bottom:24px;letter-spacing:-.015em}
+.choice-text h2 em{font-style:italic;color:var(--sahra-red)}
+.choice-text > p{font-size:16px;line-height:1.8;color:var(--sahra-ink);margin-bottom:32px}
+.choice-list{list-style:none;padding:0;margin:0}
+.choice-list li{padding:18px 0;border-top:1px solid var(--sahra-line);font-size:15px;line-height:1.6;color:var(--sahra-ink)}
+.choice-list li:last-child{border-bottom:1px solid var(--sahra-line)}
+.choice-list li span{display:inline-block;min-width:96px;font-family:var(--font-display);font-style:italic;color:var(--sahra-red);font-size:18px}
+.choice-img{aspect-ratio:5/6;overflow:hidden;background:var(--sahra-sand);position:relative}
+.choice-img img{width:100%;height:100%;object-fit:cover}
+.choice-img::before{content:"";position:absolute;top:-1px;left:-1px;width:60px;height:60px;border-top:1px solid var(--sahra-red);border-left:1px solid var(--sahra-red);z-index:2}
+.choice-img::after{content:"";position:absolute;bottom:-1px;right:-1px;width:60px;height:60px;border-bottom:1px solid var(--sahra-red);border-right:1px solid var(--sahra-red);z-index:2}
+
+.custom-process{padding:120px 48px;max-width:1100px;margin:0 auto}
+.custom-process .process-head{text-align:center;margin-bottom:72px}
+.custom-process .process-head small{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;margin-bottom:20px;display:block}
+.custom-process .process-head h2{font-family:var(--font-display);font-size:clamp(36px,4vw,56px);font-weight:300;line-height:1.1}
+.custom-process .process-head h2 em{font-style:italic;color:var(--sahra-red)}
+.custom-process .process-step{display:grid;grid-template-columns:120px 1fr;gap:48px;padding:40px 0;border-top:1px solid var(--sahra-line);align-items:start}
+.custom-process .process-step:last-child{border-bottom:1px solid var(--sahra-line)}
+.custom-process .process-step .step-num{font-family:var(--font-display);font-size:64px;font-weight:300;color:var(--sahra-red);font-style:italic;line-height:1}
+.custom-process .process-step h3{font-family:var(--font-display);font-size:28px;font-weight:500;margin-bottom:12px}
+.custom-process .process-step p{font-size:15px;line-height:1.75;color:var(--sahra-muted)}
+
+.custom-cta{padding:130px 48px;background:radial-gradient(ellipse 70% 60% at 50% 40%,#1a1412 0%,transparent 60%),linear-gradient(135deg,#0a0a0a 0%,#050505 100%);color:var(--sahra-cream);text-align:center;position:relative;overflow:hidden}
+.custom-cta::before{content:"";position:absolute;width:240px;height:240px;background:var(--sahra-red);transform:rotate(45deg);top:-60px;left:-60px;opacity:.07;filter:blur(2px)}
+.custom-cta::after{content:"";position:absolute;width:180px;height:180px;background:var(--sahra-red);transform:rotate(45deg);bottom:-40px;right:-40px;opacity:.08}
+.custom-cta-inner{max-width:780px;margin:0 auto;position:relative;z-index:2}
+.custom-cta small{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px}
+.custom-cta small::before,.custom-cta small::after{content:"";width:40px;height:1px;background:var(--sahra-red)}
+.custom-cta h2{font-family:var(--font-display);font-size:clamp(36px,4.4vw,60px);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-bottom:28px}
+.custom-cta h2 em{font-style:italic;color:var(--sahra-red)}
+.custom-cta p{font-family:var(--font-display);font-style:italic;font-size:20px;line-height:1.6;color:rgba(250,247,242,.78);margin-bottom:44px}
+.cta-note{margin-top:24px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(250,247,242,.55)}
+
+@media (max-width:900px){
+  .custom-hero{padding:50px 24px 60px}
+  .custom-hero-grid{grid-template-columns:1fr;gap:48px}
+  .custom-hero-meta{grid-template-columns:repeat(3,1fr);gap:16px}
+  .custom-hero-meta strong{font-size:28px}
+  .custom-intro,.custom-benefits,.custom-choice,.custom-process,.custom-cta{padding:80px 24px}
+  .benefits-grid{grid-template-columns:1fr;gap:20px}
+  .custom-choice-inner{grid-template-columns:1fr;gap:48px}
+  .custom-process .process-step{grid-template-columns:64px 1fr;gap:24px;padding:28px 0}
+  .custom-process .process-step .step-num{font-size:44px}
+}
+</style>
+
+<style>
+.topbar{overflow:hidden;white-space:nowrap}
+.topbar-static{display:inline-block;white-space:nowrap}
+.topbar-marquee{display:none}
+@media (max-width: 768px){
+  .topbar-static{display:none}
+  .topbar-marquee{display:flex;width:100%;overflow:hidden;white-space:nowrap;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);}
+  .topbar-track{flex-shrink:0;width:max-content;white-space:nowrap;
+    animation:sahra-marquee 22s linear infinite}
+  .topbar-track > span.topbar-item{display:inline-block;padding:0 22px;white-space:nowrap}
+  @keyframes sahra-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="topbar-static">Darmowa dostawa InPost od 500 zł <span class="diamond"></span> Ręcznie tkane w Maroku <span class="diamond"></span> Dywan na zamówienie 6–15 tygodni</span><div class="topbar-marquee" aria-hidden="true"><div class="topbar-track"><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span></div></div></div>
+<div class="topbar"><span class="topbar-static">Darmowa dostawa InPost od 500 zł <span class="diamond"></span> Ręcznie tkane w Maroku <span class="diamond"></span> Dywan na zamówienie 6–15 tygodni</span><div class="topbar-marquee" aria-hidden="true"><div class="topbar-track"><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span></div></div></div>
+<header class="header">
+  <div class="header-inner">
+    <nav class="nav-left">
+      <a href="/sklep" target="_top" class="nav-link">Sklep</a>
+      <a href="/sklep" target="_top" class="nav-link">Kolekcje</a>
+      <a href="/na-zamowienie" target="_top" class="nav-link" style="color:var(--sahra-red)">Na zamówienie</a>
+      <a href="/o-nas" target="_top" class="nav-link">O marce</a>
+    </nav>
+    <a href="/" target="_top" class="logo">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iV2Fyc3R3YV8xIiBkYXRhLW5hbWU9IldhcnN0d2EgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTE3Ni40MyA0ODIuNCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogIzI3MjgyODsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBmaWxsOiAjZTYzMzEyOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NjkuNzQsMzkyLjg2YzAtNi45NC0zMS4yMy0zOC4xNy0zOC4xNy0zOC4xNyw2Ljk0LDAsMzguMTctMzEuMjMsMzguMTctMzguMTcsMCw2Ljk0LDMxLjIzLDM4LjE3LDM4LjE3LDM4LjE3LTYuOTQsMC0zOC4xNywzMS4yMy0zOC4xNywzOC4xN1oiLz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI3MC4xNSwzMTMuMDJoLS4wMXMtLjAzLjAyLS4wNS4wM2wtLjA3LjA1Yy0xMC4xNyw2LjI5LTIyLjgyLDguOTEtMzQuNjQsOC45MS04LjM2LDAtMTYuMzEtMS4zMi0yMi42Ny0zLjU5LTI4LjAxLTEwLjAyLTQxLjUtMzIuMjEtNDcuODgtNDkuMDdsLS40NS0xLjIxLDI2LjI2LTguNTYuMzkuOTdjLjA3LjE3LDYuNzIsMTYuMywxOS42OCwzMC40OCwxMS43NSwxMi44NSwyNC42MywyMC4wNCwzOC40NiwyMS41MiwyMC4xOCwyLjE1LDM4LjkzLTEyLjU0LDQxLjctMzQuMDcuMDgtLjYyLjE1LTEuMjQuMi0xLjg3aDBjLS4yNy04LjQzLTIuMy0yMC4wMy0xMC40Ny0yNy4zNy05LjcxLTguNzUtMjIuNDEtNS40OC0zOC40OS0xLjM1LTExLjI1LDIuODktMjQsNi4xNi0zOC42OSw2LjIzaC0uMzNjLTE4LjExLDAtMjguNDYtNy4yMS0zNC4zLTE0LjQ0LTUuODQtNy4yMy03LjE2LTE0LjUxLTcuMTgtMTQuNjYtMi44OC0xMC4yOS0uNjktMjMuODEsNy4yNS0zNC4xNSwxMi4xOS0xNy43LDI3LjE0LTI3Ljc5LDQ0LjQ0LTI5Ljk5LDM1LjI4LTQuNTEsNjguNzEsMjUuNzgsNjkuMDQsMjYuMDlsLjg4Ljc5LTE5LjI1LDIyLjU0LS44Mi0uOTVjLS40Mi0uNDktNDIuNDUtNDguNTEtODIuNDYtMjYuMDQtNCwyLjM5LTcuMyw1LjQxLTkuOTUsOC44MS0uMjQuMzYtLjQ5LjctLjcyLDEuMDVsLS4wNS0uMDRjLTcuNDcsMTAuMjktOS4xMywyMy42LTUuNjEsMzMuMTQsNC43MSwxMi44MywxNy4xOCwxNy42MywzNC4yMiwxMy4xNSwyOS42MS03Ljc4LDYzLjE4LTE2LjU5LDgxLjMyLTIuMzcsOC4xNSw2LjQxLDEyLjU2LDE2LjcsMTMuNDksMzEuNDksMS41LDIzLjktMTEuOCwzNy4zNi0yMy4yMSw0NC40N1oiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ3MS4wNCwzMjAuNzdoLTI0LjkxbC0yNi44My02Ni44Ni0uMTgtLjA3Yy0xMS4xNS00LjQ3LTIzLjgxLTMuODktMzQuMjcsMi4wMy0yLjI3LDEuMjgtNC4zOSwyLjcxLTYuMzgsNC4yNC0xNC42LDExLjI2LTIyLjYsMjkuMTItMjIsNDcuNTUuMjMsNy4yNi42LDExLjcuNjIsMTEuODNsLjExLDEuMjloLTMyLjI3bDYxLjY3LTE0OC4zOC00LjgxLTEyaDI0LjkybDY0LjM0LDE2MC4zOFpNNDE3LjIxLDI0OC42NmwtMjcuMTgtNjcuNzZjLS43OS0xLjk2LTMuNTYtMS45OC00LjM3LS4wM2wtMTcuNiw0Mi4zMmMtNS40MSwxMy4wMS04Ljg5LDI2Ljc0LTEwLjMxLDQwLjc0LS4wOS44Ny45NiwxLjM5LDEuNi43OSw4Ljk4LTguNDUsMjMuOC0xOC40LDQzLjA3LTE3LjE5LjMzLS4wNC42NS0uMTEuOTgtLjE0bC4wMi4yM2MzLjk1LjMyLDguMDcsMS4xMiwxMi4zNywyLjQ5LjkxLjI5LDEuNzYtLjU3LDEuNDEtMS40NloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTYzMi4xMywxNjAuMzh2MTYwLjM4aC0yNC43MnYtODMuNTdoLTcxLjAzdjgzLjU3aC0yNC43M3YtMTYwLjM4aDI0Ljczdjc0LjQ1aDcxLjAzdi03NC40NWgyNC43MloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg0MC43NiwzMjAuNzdoLTQ4LjQ1bC0uMjQtLjExYy0uMzYtLjE1LTUuNDMtNC4yNS0xNS4zOS0zNC44Mi01LjU5LTE3LjE3LTExLjI4LTI2Ljg3LTE3LjA5LTM1LjM4LTEuMjUtMS44NC0yLjg0LTMuNDUtNC43LTQuNjgtLjEtLjA2LS4xOS0uMTMtLjI5LS4xOS0zLjc2LTIuNDctOC4zOS0zLjMxLTEyLjgxLTIuNDYtNy42NSwxLjQ3LTE1LjA2LDQuMTItMjEuOTEsNy44NS0xLjgzLDEtMi45Ni0xLjA3LTEuMTQtMi4wNywxMC42NS01LjgxLDIyLjU4LTkuMDYsMzQuNjgtOS40OHYtLjA1aDIuNzdjMTEuNzUtLjAxLDIyLjY4LTUuMjYsMzAuMTMtMTQuNjUsNC4yNi01LjM3LDYuOTgtMTEuODYsNy44NS0xOC42NywyLjk3LTIzLjM1LTE1LjI0LTQzLjMyLTM4LTQzLjMyaC00Ni4zNnYxNTguMDJoLTI0Ljczdi0xNjAuMzhoODguMWMyMi43NywwLDQxLjg4LDE4LjYzLDQxLjUsNDEuMzktLjM3LDIyLjExLTE4LjQ4LDM5Ljk5LTQwLjY4LDM5Ljk5aC0xNy45NWMtMS4wMywwLTIuMDcuMDQtMy4xLjA3LDIuMTEsMS4yLDQuMjQsMi41OCw2LjM4LDQuMmwuMTYuMTJjNy42OSw1Ljg2LDE1LjUxLDE0LjQxLDIzLjI0LDI1LjQyLDI3LjYsMzkuMjcsNTAuNDYsNDYuODIsNTAuNjksNDYuODlsNy4zNSwyLjMxWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTAxNi4wNSwzMjAuNzdoLTI0LjkxbC0yNi44My02Ni44Ni0uMTgtLjA3Yy0xMS4xNS00LjQ3LTIzLjgxLTMuODktMzQuMjcsMi4wMy0yLjI3LDEuMjgtNC4zOSwyLjcxLTYuMzgsNC4yNC0xNC42LDExLjI2LTIyLjYsMjkuMTItMjIsNDcuNTUuMjMsNy4yNi42LDExLjcuNjIsMTEuODNsLjExLDEuMjloLTMyLjI3bDYxLjY3LTE0OC4zOC00LjgxLTEyaDI0LjkybDY0LjM0LDE2MC4zOFpNOTQ4LjQzLDI0Ny42MmMzLjk1LjMyLDguMDcsMS4xMiwxMi4zNywyLjQ5LjkxLjI5LDEuNzYtLjU3LDEuNDEtMS40NmwtMjcuMTgtNjcuNzZjLS43OS0xLjk2LTMuNTYtMS45OC00LjM3LS4wM2wtMTcuNiw0Mi4zMmMtNS40MSwxMy4wMS04Ljg5LDI2Ljc0LTEwLjMxLDQwLjc0LS4wOS44Ny45NiwxLjM5LDEuNi43OSw4Ljk4LTguNDUsMjMuOC0xOC40LDQzLjA3LTE3LjE5bDEuMDEuMDhaIi8+CiAgPC9nPgo8L3N2Zz4=" alt="SAHRA" />
+    </a>
+    <nav class="nav-right">
+      <a href="/kontakt" target="_top" class="nav-link">Kontakt</a>
+      <button class="icon-btn" aria-label="Wyszukaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg></button>
+      <button class="icon-btn" aria-label="Moje konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></button>
+      <button class="icon-btn header-cart" data-cart-icon aria-label="Koszyk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14l-1.5 12H6.5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+
+
+<section class="custom-hero">
+  <div class="custom-hero-grid">
+    <div class="custom-hero-text">
+      <small>Dywan na zamówienie</small>
+      <h1>Tkany <em>specjalnie</em> dla Ciebie</h1>
+      <p>Chcesz dywan, który naprawdę pasuje do Twojego wnętrza? Zrobimy go razem — od wymiaru, przez kolory, aż po wzór, który nigdzie indziej nie istnieje.</p>
+      <div class="custom-hero-cta">
+        <a href="/kontakt" target="_top" class="btn btn-primary">Zamów konsultację</a>
+        <a href="#proces" class="btn btn-ghost">Jak to działa</a>
+      </div>
+      <div class="custom-hero-meta">
+        <div><strong>6–15</strong><span>tygodni realizacji</span></div>
+        <div><strong>100%</strong><span>naturalna wełna</span></div>
+        <div><strong>1:1</strong><span>wzór tylko dla Ciebie</span></div>
+      </div>
+    </div>
+    <div class="custom-hero-img">
+      <img src="/custom-rug.jpg" alt="Ręcznie tkany kremowy dywan berberyjski na zamówienie" />
+      <span class="img-tag">P1392066</span>
+    </div>
+  </div>
+</section>
+
+<section class="custom-intro">
+  <div class="custom-intro-inner">
+    <small>Współpraca</small>
+    <h2>Razem z <em>kobietami z Atlasu</em></h2>
+    <p>Współpracujemy z tkaczkami z gór Atlas, wspierając ich tradycyjne rzemiosło. To w ich rękach — splot po splocie — powstają wyjątkowe rzeczy, które trafiają do Twojego domu. Każde zamówienie to realne wsparcie ich pracy i niezależności.</p>
+  </div>
+</section>
+
+<section class="custom-benefits">
+  <div class="custom-benefits-inner">
+    <div class="benefits-head">
+      <small>Dlaczego nasz dywan</small>
+      <h2>Podwójna ilość <em>wełny</em>. Bez kompromisów.</h2>
+      <p>Tkany z podwójnej ilości naturalnej, wysokiej jakości wełny — dlatego jest gęsty, miękki i bardzo trwały. Wytrzymuje codzienne życie i z biegiem lat staje się jeszcze piękniejszy.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="num">01</div>
+        <h3>Gęsty splot</h3>
+        <p>Dwukrotnie więcej wełny niż w standardowych dywanach. Pełna, mięsista faktura, w której tonie stopa.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="num">02</div>
+        <h3>Miękki w dotyku</h3>
+        <p>Naturalna wełna premium, prana w górskiej wodzie. Ciepła zimą, przyjemnie chłodna latem.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="num">03</div>
+        <h3>Bardzo trwały</h3>
+        <p>Zbudowany na dekady. Im dłużej z nim mieszkasz, tym lepiej się starzeje — jak dobre wino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="custom-choice">
+  <div class="custom-choice-inner">
+    <div class="choice-text">
+      <small>Twój projekt</small>
+      <h2>Ty <em>wybierasz</em> wszystko.</h2>
+      <p>Rozmiar dopasowany co do centymetra. Kolory zgrane z Twoim wnętrzem. Wzór, który mówi o Tobie. Ja pomagam Ci to ogarnąć i dopracować — krok po kroku, bez stresu i niespodzianek.</p>
+      <ul class="choice-list">
+        <li><span>Rozmiar</span> dowolny — od dywanika przy łóżku po duży salon</li>
+        <li><span>Kolory</span> z palety naturalnych barwników lub na bazie zdjęcia wnętrza</li>
+        <li><span>Wzór</span> klasyczny berberyjski, geometryczny lub Twój własny pomysł</li>
+        <li><span>Frędzle</span>, gęstość włosa i wykończenia — wszystko ustalamy razem</li>
+      </ul>
+    </div>
+    <div class="choice-img">
+      <img src="/home-rugs/mistral.jpg" alt="Przykład realizacji na zamówienie" />
+    </div>
+  </div>
+</section>
+
+<section class="custom-process" id="proces">
+  <div class="process-head">
+    <small>Jak to działa</small>
+    <h2>Od pomysłu do Twojego <em>salonu</em></h2>
+  </div>
+  <div class="process-step">
+    <div class="step-num">01</div>
+    <div>
+      <h3>Rozmowa</h3>
+      <p>Piszesz do mnie — mailowo, na Instagramie lub WhatsAppie. Opowiadasz o wnętrzu, pokazujesz zdjęcia, dzielisz się inspiracjami. Bez zobowiązań.</p>
+    </div>
+  </div>
+  <div class="process-step">
+    <div class="step-num">02</div>
+    <div>
+      <h3>Projekt</h3>
+      <p>Wspólnie ustalamy rozmiar, kolory, wzór i charakter dywanu. Pokazuję próbki wełny i przykłady, doradzam, co zagra najlepiej. Zostajesz z gotowym briefem.</p>
+    </div>
+  </div>
+  <div class="process-step">
+    <div class="step-num">03</div>
+    <div>
+      <h3>Tkanie w Atlasie</h3>
+      <p>Brief trafia do tkaczek w górach Atlas. Tkają splot po splocie, z podwójnej ilości naturalnej wełny. Czas realizacji: 6–15 tygodni, zależnie od rozmiaru i złożoności wzoru.</p>
+    </div>
+  </div>
+  <div class="process-step">
+    <div class="step-num">04</div>
+    <div>
+      <h3>Twój dom</h3>
+      <p>Gotowy dywan trafia do nas, sprawdzamy go, fotografujemy i pakujemy. Wysyłka kurierem pod Twoje drzwi — i zaczyna się nowy etap życia Twojego wnętrza.</p>
+    </div>
+  </div>
+</section>
+
+<section class="custom-cta">
+  <div class="custom-cta-inner">
+    <small>Twój dywan z historią</small>
+    <h2>To nie gotowiec z magazynu.<br><em>To dywan zrobiony dla Ciebie.</em></h2>
+    <p>Każda realizacja jest jedyna. Każdy splot — Twój. Jeśli chcesz mieć w domu coś, czego nie ma nikt inny, napisz do mnie. Bez presji, bez ukrytych kosztów. Po prostu porozmawiajmy.</p>
+    <a href="/kontakt" target="_top" class="btn btn-primary btn-large">Zamów dywan na zamówienie</a>
+    <div class="cta-note">Realizacja 6–15 tygodni · 100% wełna · Wysyłka w cenie</div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTc2LjQzIDQ4Mi40Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlNjMzMTI7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMTc2LjQzIiBoZWlnaHQ9IjQ4Mi40Ii8+CiAgPGcgaWQ9IldhcnN0d2FfMSIgZGF0YS1uYW1lPSJXYXJzdHdhIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTU2OS43NCwzOTIuODZjMC02Ljk0LTMxLjIzLTM4LjE3LTM4LjE3LTM4LjE3LDYuOTQsMCwzOC4xNy0zMS4yMywzOC4xNy0zOC4xNywwLDYuOTQsMzEuMjMsMzguMTcsMzguMTcsMzguMTctNi45NCwwLTM4LjE3LDMxLjIzLTM4LjE3LDM4LjE3WiIvPgogICAgICA8Zz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNzAuMTUsMzEzLjAyaC0uMDFzLS4wMy4wMi0uMDUuMDNsLS4wNy4wNWMtMTAuMTcsNi4yOS0yMi44Miw4LjkxLTM0LjY0LDguOTEtOC4zNiwwLTE2LjMxLTEuMzItMjIuNjctMy41OS0yOC4wMS0xMC4wMi00MS41LTMyLjIxLTQ3Ljg4LTQ5LjA3bC0uNDUtMS4yMSwyNi4yNi04LjU2LjM5Ljk3Yy4wNy4xNyw2LjcyLDE2LjMsMTkuNjgsMzAuNDgsMTEuNzUsMTIuODUsMjQuNjMsMjAuMDQsMzguNDYsMjEuNTIsMjAuMTgsMi4xNSwzOC45My0xMi41NCw0MS43LTM0LjA3LjA4LS42Mi4xNS0xLjI0LjItMS44N2gwYy0uMjctOC40My0yLjMtMjAuMDMtMTAuNDctMjcuMzctOS43MS04Ljc1LTIyLjQxLTUuNDgtMzguNDktMS4zNS0xMS4yNSwyLjg5LTI0LDYuMTYtMzguNjksNi4yM2gtLjMzYy0xOC4xMSwwLTI4LjQ2LTcuMjEtMzQuMy0xNC40NC01Ljg0LTcuMjMtNy4xNi0xNC41MS03LjE4LTE0LjY2LTIuODgtMTAuMjktLjY5LTIzLjgxLDcuMjUtMzQuMTUsMTIuMTktMTcuNywyNy4xNC0yNy43OSw0NC40NC0yOS45OSwzNS4yOC00LjUxLDY4LjcxLDI1Ljc4LDY5LjA0LDI2LjA5bC44OC43OS0xOS4yNSwyMi41NC0uODItLjk1Yy0uNDItLjQ5LTQyLjQ1LTQ4LjUxLTgyLjQ2LTI2LjA0LTQsMi4zOS03LjMsNS40MS05Ljk1LDguODEtLjI0LjM2LS40OS43LS43MiwxLjA1bC0uMDUtLjA0Yy03LjQ3LDEwLjI5LTkuMTMsMjMuNi01LjYxLDMzLjE0LDQuNzEsMTIuODMsMTcuMTgsMTcuNjMsMzQuMjIsMTMuMTUsMjkuNjEtNy43OCw2My4xOC0xNi41OSw4MS4zMi0yLjM3LDguMTUsNi40MSwxMi41NiwxNi43LDEzLjQ5LDMxLjQ5LDEuNSwyMy45LTExLjgsMzcuMzYtMjMuMjEsNDQuNDdaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDcxLjA0LDMyMC43N2gtMjQuOTFsLTI2LjgzLTY2Ljg2LS4xOC0uMDdjLTExLjE1LTQuNDctMjMuODEtMy44OS0zNC4yNywyLjAzLTIuMjcsMS4yOC00LjM5LDIuNzEtNi4zOCw0LjI0LTE0LjYsMTEuMjYtMjIuNiwyOS4xMi0yMiw0Ny41NS4yMyw3LjI2LjYsMTEuNy42MiwxMS44M2wuMTEsMS4yOWgtMzIuMjdsNjEuNjctMTQ4LjM4LTQuODEtMTJoMjQuOTJsNjQuMzQsMTYwLjM4Wk00MTcuMjEsMjQ4LjY2bC0yNy4xOC02Ny43NmMtLjc5LTEuOTYtMy41Ni0xLjk4LTQuMzctLjAzbC0xNy42LDQyLjMyYy01LjQxLDEzLjAxLTguODksMjYuNzQtMTAuMzEsNDAuNzQtLjA5Ljg3Ljk2LDEuMzksMS42Ljc5LDguOTgtOC40NSwyMy44LTE4LjQsNDMuMDctMTcuMTkuMzMtLjA0LjY1LS4xMS45OC0uMTRsLjAyLjIzYzMuOTUuMzIsOC4wNywxLjEyLDEyLjM3LDIuNDkuOTEuMjksMS43Ni0uNTcsMS40MS0xLjQ2WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTYzMi4xMywxNjAuMzh2MTYwLjM4aC0yNC43MnYtODMuNTdoLTcxLjAzdjgzLjU3aC0yNC43M3YtMTYwLjM4aDI0Ljczdjc0LjQ1aDcxLjAzdi03NC40NWgyNC43MloiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04NDAuNzYsMzIwLjc3aC00OC40NWwtLjI0LS4xMWMtLjM2LS4xNS01LjQzLTQuMjUtMTUuMzktMzQuODItNS41OS0xNy4xNy0xMS4yOC0yNi44Ny0xNy4wOS0zNS4zOC0xLjI1LTEuODQtMi44NC0zLjQ1LTQuNy00LjY4LS4xLS4wNi0uMTktLjEzLS4yOS0uMTktMy43Ni0yLjQ3LTguMzktMy4zMS0xMi44MS0yLjQ2LTcuNjUsMS40Ny0xNS4wNiw0LjEyLTIxLjkxLDcuODUtMS44MywxLTIuOTYtMS4wNy0xLjE0LTIuMDcsMTAuNjUtNS44MSwyMi41OC05LjA2LDM0LjY4LTkuNDh2LS4wNWgyLjc3YzExLjc1LS4wMSwyMi42OC01LjI2LDMwLjEzLTE0LjY1LDQuMjYtNS4zNyw2Ljk4LTExLjg2LDcuODUtMTguNjcsMi45Ny0yMy4zNS0xNS4yNC00My4zMi0zOC00My4zMmgtNDYuMzZ2MTU4LjAyaC0yNC43M3YtMTYwLjM4aDg4LjFjMjIuNzcsMCw0MS44OCwxOC42Myw0MS41LDQxLjM5LS4zNywyMi4xMS0xOC40OCwzOS45OS00MC42OCwzOS45OWgtMTcuOTVjLTEuMDMsMC0yLjA3LjA0LTMuMS4wNywyLjExLDEuMiw0LjI0LDIuNTgsNi4zOCw0LjJsLjE2LjEyYzcuNjksNS44NiwxNS41MSwxNC40MSwyMy4yNCwyNS40MiwyNy42LDM5LjI3LDUwLjQ2LDQ2LjgyLDUwLjY5LDQ2Ljg5bDcuMzUsMi4zMVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMDE2LjA1LDMyMC43N2gtMjQuOTFsLTI2LjgzLTY2Ljg2LS4xOC0uMDdjLTExLjE1LTQuNDctMjMuODEtMy44OS0zNC4yNywyLjAzLTIuMjcsMS4yOC00LjM5LDIuNzEtNi4zOCw0LjI0LTE0LjYsMTEuMjYtMjIuNiwyOS4xMi0yMiw0Ny41NS4yMyw3LjI2LjYsMTEuNy42MiwxMS44M2wuMTEsMS4yOWgtMzIuMjdsNjEuNjctMTQ4LjM4LTQuODEtMTJoMjQuOTJsNjQuMzQsMTYwLjM4Wk05NDguNDMsMjQ3LjYyYzMuOTUuMzIsOC4wNywxLjEyLDEyLjM3LDIuNDkuOTEuMjksMS43Ni0uNTcsMS40MS0xLjQ2bC0yNy4xOC02Ny43NmMtLjc5LTEuOTYtMy41Ni0xLjk4LTQuMzctLjAzbC0xNy42LDQyLjMyYy01LjQxLDEzLjAxLTguODksMjYuNzQtMTAuMzEsNDAuNzQtLjA5Ljg3Ljk2LDEuMzksMS42Ljc5LDguOTgtOC40NSwyMy44LTE4LjQsNDMuMDctMTcuMTlsMS4wMS4wOFoiLz4KICAgICAgPC9nPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="SAHRA" />
+      <p>Ręcznie tkane dywany berberyjskie z gór Atlas. Każdy splot to historia, każdy dywan — unikat.</p>
+      <div class="socials">
+        <a href="#" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+        <a href="#" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.5 1.5-1.5H17V2.5C16.5 2.2 15.4 2 14.5 2 11.5 2 10 3.8 10 7v3H7v4h3v8h3z"/></svg></a>
+        <a href="#" class="social-btn" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 20s2-6 3-10m1 0c1-1 2-1 3 0s1 4 0 5-3 1-4 0"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Sklep</h4><ul>
+      <li><a href="/sklep" target="_top">Wszystkie dywany</a></li>
+      <li><a href="/sklep" target="_top">Beni Mrirt</a></li>
+      <li><a href="/sklep" target="_top">Morocco Color</a></li>
+      <li><a href="/na-zamowienie" target="_top">Na zamówienie</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Marka</h4><ul>
+      <li><a href="/o-nas" target="_top">O Sahra</a></li>
+      <li><a href="/o-nas" target="_top">Proces tkania</a></li>
+      <li><a href="/o-nas" target="_top">Kobiety z Atlasu</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Pomoc</h4><ul>
+      <li><a href="/kontakt" target="_top">Kontakt</a></li>
+      <li><a href="/regulamin" target="_top">Regulamin</a></li>
+      <li><a href="/zwroty" target="_top">Zwroty</a></li>
+      <li><a href="/reklamacje" target="_top">Reklamacje</a></li>
+      <li><a href="#">Pielęgnacja</a></li>
+    </ul></div>
+    <div class="footer-col">
+      <h4>Płatności</h4>
+      <div class="payments"><span class="pay-badge blik">BLIK</span><span class="pay-badge">PayU</span><span class="pay-badge">Karta</span></div>
+      <h4 style="margin-top:28px">Dostawa</h4>
+      <div class="payments"><span class="pay-badge">InPost Paczkomat</span><span class="pay-badge">InPost Kurier</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Sahra Art. Wszystkie prawa zastrzeżone.</div>
+    <div><a href="/regulamin" target="_top">Regulamin</a>·<a href="/polityka-prywatnosci" target="_top">Polityka prywatności</a>·<a href="/zwroty" target="_top">Zwroty</a>·<a href="/reklamacje" target="_top">Reklamacje</a></div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
+}, {threshold:.1, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('section > *, .product, .edit-card, .accordion-item, .team-card, .value-card').forEach(el=>{
+  el.classList.add('fade-up'); obs.observe(el);
+});
+</script>
+
+<script src="/sahra-cart-bridge.js"></script>
+<script src="/sahra-mobile-menu.js"></script>
+</body></html>
+
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
+}, {threshold:.1, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('section > *, .benefit-card, .process-step').forEach(el=>{
+  el.classList.add('fade-up'); obs.observe(el);
+});
+</script>
+<script src="/sahra-cart-bridge.js"></script>
+<script src="/sahra-mobile-menu.js"></script>
+</body></html>
