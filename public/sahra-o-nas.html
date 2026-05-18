@@ -80,12 +80,24 @@
 .process-step .step-num{font-family:var(--font-display);font-size:64px;font-weight:300;color:var(--sahra-red);font-style:italic;line-height:1}
 .process-step h3{font-family:var(--font-display);font-size:28px;font-weight:500;margin-bottom:14px}
 .process-step p{font-size:15px;line-height:1.8;color:var(--sahra-muted);max-width:640px}
+.process-step{grid-template-columns:90px 1fr 280px;align-items:center}
+.process-step .step-img{aspect-ratio:5/4;overflow:hidden;background:var(--sahra-sand);position:relative}
+.process-step .step-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.process-step:hover .step-img img{transform:scale(1.04)}
+.about-feature{position:relative;width:100%;max-width:1440px;margin:0 auto;aspect-ratio:21/9;overflow:hidden;background:#0a0a0a}
+.about-feature img{width:100%;height:100%;object-fit:cover;display:block}
+.about-feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0) 30%,rgba(0,0,0,.55) 100%)}
+.about-feature .caption{position:absolute;left:48px;bottom:40px;right:48px;color:var(--sahra-cream);z-index:2;font-family:var(--font-display);font-style:italic;font-size:clamp(20px,2.2vw,30px);font-weight:300;line-height:1.3;max-width:680px;letter-spacing:-.005em}
+.about-feature .caption small{display:block;font-style:normal;font-family:var(--font-sans,Manrope,sans-serif);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--sahra-red);margin-bottom:14px;font-weight:500}
 @media (max-width:1024px){
   .about-grid,.values-grid{grid-template-columns:1fr;gap:40px}
-  .process-step{grid-template-columns:80px 1fr;gap:24px}
+  .process-step{grid-template-columns:70px 1fr;gap:24px}
+  .process-step .step-img{grid-column:1/-1;max-width:100%;aspect-ratio:16/9;margin-top:8px}
 }
 @media (max-width:640px){
   .about-hero,.about-section,.values,.process{padding-left:24px;padding-right:24px}
+  .about-feature{aspect-ratio:4/5}
+  .about-feature .caption{left:24px;right:24px;bottom:24px}
 }
 </style><style>
 .topbar{overflow:hidden;white-space:nowrap}
