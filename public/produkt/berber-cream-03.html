@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Beni Mrirt — Berber Cream 03 — Sahra</title>
+<meta name="description" content="Berberyjskie rękodzieło, które wnosi do wnętrza naturalne ciepło i ponadczasowy design." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sahra-shared.css">
+<style>
+.product-page{
+  max-width:1440px;margin:0 auto;
+  padding:60px 48px 100px;
+  display:grid;grid-template-columns:1.4fr 1fr;gap:64px;
+}
+.gallery{display:flex;flex-direction:column;gap:12px}
+.gallery-main{
+  aspect-ratio:4/5;background:var(--sahra-sand);
+  overflow:hidden;position:relative;cursor:zoom-in;
+}
+.gallery-main img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gallery-main:hover img{transform:scale(1.04)}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gallery-thumb{
+  aspect-ratio:1/1;background:var(--sahra-sand);
+  overflow:hidden;cursor:pointer;
+  border:1px solid transparent;
+  transition:border .25s var(--ease);
+}
+.gallery-thumb.active{border-color:var(--sahra-red)}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.product-info{padding-top:12px}
+.product-info .breadcrumb{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sahra-muted);margin-bottom:24px;
+}
+.product-info .breadcrumb a:hover{color:var(--sahra-red)}
+.product-info h1{
+  font-family:var(--font-display);
+  font-size:clamp(36px,3.5vw,52px);font-weight:300;
+  line-height:1.1;letter-spacing:-.015em;margin-bottom:14px;
+}
+.product-info h1 em{font-style:italic;color:var(--sahra-muted)}
+.product-info .meta{
+  font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sahra-muted);margin-bottom:32px;
+}
+.product-info .price{
+  font-family:var(--font-display);font-size:36px;font-weight:400;
+  margin-bottom:8px;
+}
+.product-info .price-note{
+  font-size:12px;color:var(--sahra-muted);
+  letter-spacing:.05em;margin-bottom:36px;
+}
+.product-info .lead{
+  font-family:var(--font-display);font-style:italic;
+  font-size:18px;line-height:1.7;color:var(--sahra-ink);
+  margin-bottom:36px;font-weight:300;
+}
+.qty-row{display:flex;gap:16px;margin-bottom:16px}
+.qty{
+  display:flex;align-items:center;
+  border:1px solid var(--sahra-line);
+}
+.qty button{width:44px;height:48px;font-size:16px}
+.qty input{
+  width:48px;height:48px;text-align:center;border:none;background:transparent;
+  font-family:var(--font-body);font-size:14px;outline:none;
+}
+.add-to-cart{
+  flex:1;background:var(--sahra-black);color:var(--sahra-cream);
+  padding:16px 28px;font-size:11px;letter-spacing:.25em;
+  text-transform:uppercase;font-weight:600;
+  transition:background .3s var(--ease);
+}
+.add-to-cart:hover{background:var(--sahra-red)}
+.wishlist-btn{
+  width:48px;height:48px;border:1px solid var(--sahra-line);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s var(--ease);
+}
+.wishlist-btn:hover{border-color:var(--sahra-red);color:var(--sahra-red)}
+.shipping-note{
+  display:flex;align-items:center;gap:10px;
+  font-size:12px;color:var(--sahra-muted);
+  letter-spacing:.05em;margin:18px 0 36px;
+}
+.shipping-note svg{width:16px;height:16px;color:var(--sahra-red)}
+.accordion{border-top:1px solid var(--sahra-line)}
+.accordion-item{border-bottom:1px solid var(--sahra-line)}
+.accordion-head{
+  width:100%;padding:22px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:600;color:var(--sahra-ink);
+  text-align:left;
+}
+.accordion-head .plus{font-size:18px;font-weight:300;transition:transform .3s var(--ease)}
+.accordion-item.open .plus{transform:rotate(45deg);color:var(--sahra-red)}
+.accordion-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .5s var(--ease);
+}
+.accordion-body-inner{
+  padding:0 0 24px;font-size:14px;line-height:1.8;color:var(--sahra-muted);
+}
+.accordion-body-inner ul{padding-left:18px;margin-top:8px}
+.accordion-body-inner li{margin-bottom:6px}
+.accordion-item.open .accordion-body{max-height:600px}
+@media (max-width:1024px){
+  .product-page{grid-template-columns:1fr;padding:40px 32px 80px;gap:40px}
+}
+@media (max-width:640px){
+  .product-page{padding:32px 24px 60px}
+  .gallery-thumbs{grid-template-columns:repeat(4,1fr)}
+}
+
+/* CARE-CSS */
+
+.care-section{background:var(--sahra-paper);padding:100px 48px 120px;border-top:1px solid var(--sahra-line)}
+.care-inner{max-width:1240px;margin:0 auto}
+.care-head{text-align:center;max-width:640px;margin:0 auto 80px}
+.care-head small{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px}
+.care-head small::before,.care-head small::after{content:"";width:28px;height:1px;background:var(--sahra-red)}
+.care-head h2{font-family:var(--font-display);font-size:clamp(34px,3.6vw,52px);font-weight:300;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.care-head h2 em{font-style:italic;color:var(--sahra-muted)}
+.care-head p{font-size:15px;line-height:1.8;color:var(--sahra-muted)}
+.care-row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:80px}
+.care-row:last-child{margin-bottom:0}
+.care-row--rev .care-text{order:2}
+.care-row--rev .care-img{order:1}
+.care-text small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--sahra-red);font-weight:500;margin-bottom:18px;display:block}
+.care-text h3{font-family:var(--font-display);font-size:clamp(26px,2.4vw,36px);font-weight:300;line-height:1.15;letter-spacing:-.01em;margin-bottom:18px}
+.care-text p{font-size:15px;line-height:1.85;color:var(--sahra-muted)}
+.care-img{aspect-ratio:5/4;background:var(--sahra-sand);overflow:hidden}
+.care-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.care-img:hover img{transform:scale(1.04)}
+@media(max-width:900px){
+ .care-section{padding:60px 24px 70px}
+ .care-row{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
+ .care-row--rev .care-text{order:1}
+ .care-row--rev .care-img{order:2}
+ .care-head{margin-bottom:48px}
+}
+
+</style><style>
+.topbar{overflow:hidden;white-space:nowrap}
+.topbar-static{display:inline-block;white-space:nowrap}
+.topbar-marquee{display:none}
+@media (max-width: 768px){
+  .topbar-static{display:none}
+  .topbar-marquee{display:flex;width:100%;overflow:hidden;white-space:nowrap;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);}
+  .topbar-track{flex-shrink:0;width:max-content;white-space:nowrap;
+    animation:sahra-marquee 22s linear infinite}
+  .topbar-track > span.topbar-item{display:inline-block;padding:0 22px;white-space:nowrap}
+  @keyframes sahra-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+}
+</style>
+
+</head>
+<body>
+<div class="topbar"><span class="topbar-static">Darmowa dostawa InPost od 500 zł <span class="diamond"></span> Ręcznie tkane w Maroku <span class="diamond"></span> Dywan na zamówienie 6–15 tygodni</span><div class="topbar-marquee" aria-hidden="true"><div class="topbar-track"><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span><span class="topbar-item">Darmowa dostawa InPost od 500 zł <span class="diamond"></span></span><span class="topbar-item">Ręcznie tkane w Maroku <span class="diamond"></span></span><span class="topbar-item">Dywan na zamówienie 6–15 tygodni <span class="diamond"></span></span></div></div></div>
+<header class="header">
+  <div class="header-inner">
+    <nav class="nav-left">
+      <a href="/sklep" target="_top" class="nav-link">Sklep</a>
+      <a href="/sklep" target="_top" class="nav-link">Kolekcje</a>
+      <a href="/sklep" target="_top" class="nav-link">Na zamówienie</a>
+      <a href="/o-nas" target="_top" class="nav-link">O marce</a>
+    </nav>
+    <a href="/" target="_top" class="logo">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iV2Fyc3R3YV8xIiBkYXRhLW5hbWU9IldhcnN0d2EgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTE3Ni40MyA0ODIuNCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogIzI3MjgyODsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBmaWxsOiAjZTYzMzEyOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NjkuNzQsMzkyLjg2YzAtNi45NC0zMS4yMy0zOC4xNy0zOC4xNy0zOC4xNyw2Ljk0LDAsMzguMTctMzEuMjMsMzguMTctMzguMTcsMCw2Ljk0LDMxLjIzLDM4LjE3LDM4LjE3LDM4LjE3LTYuOTQsMC0zOC4xNywzMS4yMy0zOC4xNywzOC4xN1oiLz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI3MC4xNSwzMTMuMDJoLS4wMXMtLjAzLjAyLS4wNS4wM2wtLjA3LjA1Yy0xMC4xNyw2LjI5LTIyLjgyLDguOTEtMzQuNjQsOC45MS04LjM2LDAtMTYuMzEtMS4zMi0yMi42Ny0zLjU5LTI4LjAxLTEwLjAyLTQxLjUtMzIuMjEtNDcuODgtNDkuMDdsLS40NS0xLjIxLDI2LjI2LTguNTYuMzkuOTdjLjA3LjE3LDYuNzIsMTYuMywxOS42OCwzMC40OCwxMS43NSwxMi44NSwyNC42MywyMC4wNCwzOC40NiwyMS41MiwyMC4xOCwyLjE1LDM4LjkzLTEyLjU0LDQxLjctMzQuMDcuMDgtLjYyLjE1LTEuMjQuMi0xLjg3aDBjLS4yNy04LjQzLTIuMy0yMC4wMy0xMC40Ny0yNy4zNy05LjcxLTguNzUtMjIuNDEtNS40OC0zOC40OS0xLjM1LTExLjI1LDIuODktMjQsNi4xNi0zOC42OSw2LjIzaC0uMzNjLTE4LjExLDAtMjguNDYtNy4yMS0zNC4zLTE0LjQ0LTUuODQtNy4yMy03LjE2LTE0LjUxLTcuMTgtMTQuNjYtMi44OC0xMC4yOS0uNjktMjMuODEsNy4yNS0zNC4xNSwxMi4xOS0xNy43LDI3LjE0LTI3Ljc5LDQ0LjQ0LTI5Ljk5LDM1LjI4LTQuNTEsNjguNzEsMjUuNzgsNjkuMDQsMjYuMDlsLjg4Ljc5LTE5LjI1LDIyLjU0LS44Mi0uOTVjLS40Mi0uNDktNDIuNDUtNDguNTEtODIuNDYtMjYuMDQtNCwyLjM5LTcuMyw1LjQxLTkuOTUsOC44MS0uMjQuMzYtLjQ5LjctLjcyLDEuMDVsLS4wNS0uMDRjLTcuNDcsMTAuMjktOS4xMywyMy42LTUuNjEsMzMuMTQsNC43MSwxMi44MywxNy4xOCwxNy42MywzNC4yMiwxMy4xNSwyOS42MS03Ljc4LDYzLjE4LTE2LjU5LDgxLjMyLTIuMzcsOC4xNSw2LjQxLDEyLjU2LDE2LjcsMTMuNDksMzEuNDksMS41LDIzLjktMTEuOCwzNy4zNi0yMy4yMSw0NC40N1oiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ3MS4wNCwzMjAuNzdoLTI0LjkxbC0yNi44My02Ni44Ni0uMTgtLjA3Yy0xMS4xNS00LjQ3LTIzLjgxLTMuODktMzQuMjcsMi4wMy0yLjI3LDEuMjgtNC4zOSwyLjcxLTYuMzgsNC4yNC0xNC42LDExLjI2LTIyLjYsMjkuMTItMjIsNDcuNTUuMjMsNy4yNi42LDExLjcuNjIsMTEuODNsLjExLDEuMjloLTMyLjI3bDYxLjY3LTE0OC4zOC00LjgxLTEyaDI0LjkybDY0LjM0LDE2MC4zOFpNNDE3LjIxLDI0OC42NmwtMjcuMTgtNjcuNzZjLS43OS0xLjk2LTMuNTYtMS45OC00LjM3LS4wM2wtMTcuNiw0Mi4zMmMtNS40MSwxMy4wMS04Ljg5LDI2Ljc0LTEwLjMxLDQwLjc0LS4wOS44Ny45NiwxLjM5LDEuNi43OSw4Ljk4LTguNDUsMjMuOC0xOC40LDQzLjA3LTE3LjE5LjMzLS4wNC42NS0uMTEuOTgtLjE0bC4wMi4yM2MzLjk1LjMyLDguMDcsMS4xMiwxMi4zNywyLjQ5LjkxLjI5LDEuNzYtLjU3LDEuNDEtMS40NloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTYzMi4xMywxNjAuMzh2MTYwLjM4aC0yNC43MnYtODMuNTdoLTcxLjAzdjgzLjU3aC0yNC43M3YtMTYwLjM4aDI0Ljczdjc0LjQ1aDcxLjAzdi03NC40NWgyNC43MloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg0MC43NiwzMjAuNzdoLTQ4LjQ1bC0uMjQtLjExYy0uMzYtLjE1LTUuNDMtNC4yNS0xNS4zOS0zNC44Mi01LjU5LTE3LjE3LTExLjI4LTI2Ljg3LTE3LjA5LTM1LjM4LTEuMjUtMS44NC0yLjg0LTMuNDUtNC43LTQuNjgtLjEtLjA2LS4xOS0uMTMtLjI5LS4xOS0zLjc2LTIuNDctOC4zOS0zLjMxLTEyLjgxLTIuNDYtNy42NSwxLjQ3LTE1LjA2LDQuMTItMjEuOTEsNy44NS0xLjgzLDEtMi45Ni0xLjA3LTEuMTQtMi4wNywxMC42NS01LjgxLDIyLjU4LTkuMDYsMzQuNjgtOS40OHYtLjA1aDIuNzdjMTEuNzUtLjAxLDIyLjY4LTUuMjYsMzAuMTMtMTQuNjUsNC4yNi01LjM3LDYuOTgtMTEuODYsNy44NS0xOC42NywyLjk3LTIzLjM1LTE1LjI0LTQzLjMyLTM4LTQzLjMyaC00Ni4zNnYxNTguMDJoLTI0Ljczdi0xNjAuMzhoODguMWMyMi43NywwLDQxLjg4LDE4LjYzLDQxLjUsNDEuMzktLjM3LDIyLjExLTE4LjQ4LDM5Ljk5LTQwLjY4LDM5Ljk5aC0xNy45NWMtMS4wMywwLTIuMDcuMDQtMy4xLjA3LDIuMTEsMS4yLDQuMjQsMi41OCw2LjM4LDQuMmwuMTYuMTJjNy42OSw1Ljg2LDE1LjUxLDE0LjQxLDIzLjI0LDI1LjQyLDI3LjYsMzkuMjcsNTAuNDYsNDYuODIsNTAuNjksNDYuODlsNy4zNSwyLjMxWiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTAxNi4wNSwzMjAuNzdoLTI0LjkxbC0yNi44My02Ni44Ni0uMTgtLjA3Yy0xMS4xNS00LjQ3LTIzLjgxLTMuODktMzQuMjcsMi4wMy0yLjI3LDEuMjgtNC4zOSwyLjcxLTYuMzgsNC4yNC0xNC42LDExLjI2LTIyLjYsMjkuMTItMjIsNDcuNTUuMjMsNy4yNi42LDExLjcuNjIsMTEuODNsLjExLDEuMjloLTMyLjI3bDYxLjY3LTE0OC4zOC00LjgxLTEyaDI0LjkybDY0LjM0LDE2MC4zOFpNOTQ4LjQzLDI0Ny42MmMzLjk1LjMyLDguMDcsMS4xMiwxMi4zNywyLjQ5LjkxLjI5LDEuNzYtLjU3LDEuNDEtMS40NmwtMjcuMTgtNjcuNzZjLS43OS0xLjk2LTMuNTYtMS45OC00LjM3LS4wM2wtMTcuNiw0Mi4zMmMtNS40MSwxMy4wMS04Ljg5LDI2Ljc0LTEwLjMxLDQwLjc0LS4wOS44Ny45NiwxLjM5LDEuNi43OSw4Ljk4LTguNDUsMjMuOC0xOC40LDQzLjA3LTE3LjE5bDEuMDEuMDhaIi8+CiAgPC9nPgo8L3N2Zz4=" alt="SAHRA" />
+    </a>
+    <nav class="nav-right">
+      <a href="/kontakt" target="_top" class="nav-link">Kontakt</a>
+      <button class="icon-btn" aria-label="Wyszukaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg></button>
+      <button class="icon-btn" aria-label="Moje konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></button>
+      <button class="icon-btn header-cart" data-cart-icon aria-label="Koszyk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14l-1.5 12H6.5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<section class="product-page">
+  <div class="gallery">
+    <div class="gallery-main"><img id="mainImg" src="/produkt-img/berber-cream-03/1.jpg?v=2026052202" alt="Beni Mrirt — Berber Cream 03" /></div>
+    <div class="gallery-thumbs" id="thumbs"><div class="gallery-thumb active" data-src="/produkt-img/berber-cream-03/1.jpg?v=2026052202"><img src="/produkt-img/berber-cream-03/1.jpg?v=2026052202" alt="" loading="lazy"/></div><div class="gallery-thumb" data-src="/produkt-img/berber-cream-03/2.jpg?v=2026052202"><img src="/produkt-img/berber-cream-03/2.jpg?v=2026052202" alt="" loading="lazy"/></div><div class="gallery-thumb" data-src="/produkt-img/berber-cream-03/3.jpg?v=2026052202"><img src="/produkt-img/berber-cream-03/3.jpg?v=2026052202" alt="" loading="lazy"/></div><div class="gallery-thumb" data-src="/produkt-img/berber-cream-03/4.jpg?v=2026052202"><img src="/produkt-img/berber-cream-03/4.jpg?v=2026052202" alt="" loading="lazy"/></div><div class="gallery-thumb" data-src="/produkt-img/berber-cream-03/5.jpg?v=2026052202"><img src="/produkt-img/berber-cream-03/5.jpg?v=2026052202" alt="" loading="lazy"/></div></div>
+  </div>
+  <div class="product-info">
+    <div class="breadcrumb"><a href="/" target="_top">Home</a> · <a href="/sklep" target="_top">Sklep</a> · Beni Mrirt — Berber Cream 03</div>
+    <h1>Beni Mrirt <em>Berber Cream 03</em></h1>
+    <div class="meta">256 × 170 cm · Beni Mrirt</div>
+    <div class="price">5 700 zł</div>
+    <div class="price-note">Cena zawiera VAT. Dostawa liczona przy zamówieniu.</div>
+    <p class="lead">Berberyjskie rękodzieło połączone ze współczesnym designem. Naturalna elegancja, która żyje codziennością.</p>
+    <div class="qty-row">
+      <div class="qty">
+        <button onclick="const i=this.nextElementSibling;i.value=Math.max(1,parseInt(i.value)-1)">−</button>
+        <input type="number" value="1" min="1" />
+        <button onclick="const i=this.previousElementSibling;i.value=parseInt(i.value)+1">+</button>
+      </div>
+      <button class="add-to-cart" onclick="alert('Dodano do koszyka — Beni Mrirt — Berber Cream 03')">Dodaj do koszyka</button>
+      <button class="wishlist-btn" aria-label="Ulubione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9C.7 8.5 2.5 4 7 4c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4.5 0 6.3 4.5 4.5 8C19 16.5 12 21 12 21z"/></svg></button>
+    </div>
+    <div class="shipping-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v10H3zM16 10h4l1 4v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      Darmowa dostawa InPost od 500 zł · Wysyłka w 48h
+    </div>
+    <div class="accordion">
+      <div class="accordion-item open">
+        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">Opis<span class="plus">+</span></button>
+        <div class="accordion-body"><div class="accordion-body-inner">Geometryczne wzory podkreślają dekoracyjny charakter i tworzą efekt 3D. Przytulność tworzy sam — dodatki są zbędne. Naturalne frędzle dodają mu lekkości.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">Skład i jakość<span class="plus">+</span></button>
+        <div class="accordion-body"><div class="accordion-body-inner">Beni Mrirt to jakość:<ul><li>100% owczej wełny — poczujesz to chodząc po nim gołymi stopami</li><li>Potrójna ilość wełny — Twój dywan nie zmieni się przez lata</li><li>Ręcznie tkany — na pewno nie znajdziesz go też u znajomych</li><li>Naturalne kolory — nigdy się nie znudzą i będą zawsze na topie</li></ul></div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">Wymiary<span class="plus">+</span></button>
+        <div class="accordion-body"><div class="accordion-body-inner">Wymiary: <strong>256 × 170 cm</strong>. Każdy dywan jest ręcznie tkany — drobne odchylenia wymiarowe (do 2 cm) są naturalne i potwierdzają jego unikalność.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">Pielęgnacja<span class="plus">+</span></button>
+        <div class="accordion-body"><div class="accordion-body-inner">Regularnie odkurzaj na niskiej mocy. Plamy usuwaj wilgotną szmatką z neutralnym mydłem. Co 1–2 lata zalecane czyszczenie profesjonalne. Unikaj długiego kontaktu z bezpośrednim słońcem.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">Dostawa i zwroty<span class="plus">+</span></button>
+        <div class="accordion-body"><div class="accordion-body-inner">Wysyłka 48h przez InPost (Paczkomat lub Kurier). Darmowa dostawa od 500 zł. 14 dni na zwrot bez podania przyczyny.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="care-section">
+  <div class="care-inner">
+    <div class="care-head">
+      <small>Jak dbać o wełniany dywan</small>
+      <h2>Rzemiosło, które<br/><em>zostaje na lata</em></h2>
+      <p>Beni Mrirt to wełna z gór Atlas — naturalna, gęsta, pełna lanoliny. Kilka prostych zasad sprawi, że Twój dywan zachowa formę i miękkość przez dekady.</p>
+    </div>
+    
+    <div class="care-row">
+      <div class="care-text">
+        <small>Pielęgnacja · 01</small>
+        <h3>Zapach wełny</h3>
+        <p>To część jego charakteru — z czasem znika. Świeża, naturalna wełna ma swój własny, surowy zapach Atlasu, który po kilku dniach całkowicie ustępuje.</p>
+      </div>
+      <div class="care-img"><img src="/care/zapach-welny.jpg?v=1" alt="Zapach wełny" loading="lazy"/></div>
+    </div>
+    <div class="care-row care-row--rev">
+      <div class="care-text">
+        <small>Pielęgnacja · 02</small>
+        <h3>Profesjonalne czyszczenie</h3>
+        <p>Raz na dwa lata w zupełności wystarczy. Wybieraj pralnie specjalizujące się w wełnie — tradycyjne metody zachowują strukturę i miękkość włókna.</p>
+      </div>
+      <div class="care-img"><img src="/care/profesjonalne-czyszczenie.jpg?v=1" alt="Profesjonalne czyszczenie" loading="lazy"/></div>
+    </div>
+    <div class="care-row">
+      <div class="care-text">
+        <small>Pielęgnacja · 03</small>
+        <h3>Po rozpakowaniu — daj mu chwilę</h3>
+        <p>Pozwól dywanowi swobodnie się rozłożyć. Możesz delikatnie przeczesać włos miękką szczotką lub grzebieniem — wraca do swojej lekkości i naturalnej formy.</p>
+      </div>
+      <div class="care-img"><img src="/care/po-rozpakowaniu.jpg?v=1" alt="Po rozpakowaniu — daj mu chwilę" loading="lazy"/></div>
+    </div>
+    <div class="care-row care-row--rev">
+      <div class="care-text">
+        <small>Pielęgnacja · 04</small>
+        <h3>Codzienna pielęgnacja</h3>
+        <p>Regularne odkurzanie raz w tygodniu w zupełności wystarczy. Używaj ssawki bez szczotek i ustaw najniższą moc. Na początku może lekko pylić — to zupełnie normalne.</p>
+      </div>
+      <div class="care-img"><img src="/care/codzienna-pielegnacja.jpg?v=1" alt="Codzienna pielęgnacja" loading="lazy"/></div>
+    </div>
+    <div class="care-row">
+      <div class="care-text">
+        <small>Pielęgnacja · 05</small>
+        <h3>Słońce</h3>
+        <p>Unikaj długiego, intensywnego nasłonecznienia — naturalne kolory wełny dłużej zachowają swoją głębię. Lanolina w włóknach dodatkowo chroni dywan przed zabrudzeniami.</p>
+      </div>
+      <div class="care-img"><img src="/care/slonce.jpg?v=1" alt="Słońce" loading="lazy"/></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTc2LjQzIDQ4Mi40Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlNjMzMTI7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMTc2LjQzIiBoZWlnaHQ9IjQ4Mi40Ii8+CiAgPGcgaWQ9IldhcnN0d2FfMSIgZGF0YS1uYW1lPSJXYXJzdHdhIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTU2OS43NCwzOTIuODZjMC02Ljk0LTMxLjIzLTM4LjE3LTM4LjE3LTM4LjE3LDYuOTQsMCwzOC4xNy0zMS4yMywzOC4xNy0zOC4xNywwLDYuOTQsMzEuMjMsMzguMTcsMzguMTcsMzguMTctNi45NCwwLTM4LjE3LDMxLjIzLTM4LjE3LDM4LjE3WiIvPgogICAgICA8Zz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNzAuMTUsMzEzLjAyaC0uMDFzLS4wMy4wMi0uMDUuMDNsLS4wNy4wNWMtMTAuMTcsNi4yOS0yMi44Miw4LjkxLTM0LjY0LDguOTEtOC4zNiwwLTE2LjMxLTEuMzItMjIuNjctMy41OS0yOC4wMS0xMC4wMi00MS41LTMyLjIxLTQ3Ljg4LTQ5LjA3bC0uNDUtMS4yMSwyNi4yNi04LjU2LjM5Ljk3Yy4wNy4xNyw2LjcyLDE2LjMsMTkuNjgsMzAuNDgsMTEuNzUsMTIuODUsMjQuNjMsMjAuMDQsMzguNDYsMjEuNTIsMjAuMTgsMi4xNSwzOC45My0xMi41NCw0MS43LTM0LjA3LjA4LS42Mi4xNS0xLjI0LjItMS44N2gwYy0uMjctOC40My0yLjMtMjAuMDMtMTAuNDctMjcuMzctOS43MS04Ljc1LTIyLjQxLTUuNDgtMzguNDktMS4zNS0xMS4yNSwyLjg5LTI0LDYuMTYtMzguNjksNi4yM2gtLjMzYy0xOC4xMSwwLTI4LjQ2LTcuMjEtMzQuMy0xNC40NC01Ljg0LTcuMjMtNy4xNi0xNC41MS03LjE4LTE0LjY2LTIuODgtMTAuMjktLjY5LTIzLjgxLDcuMjUtMzQuMTUsMTIuMTktMTcuNywyNy4xNC0yNy43OSw0NC40NC0yOS45OSwzNS4yOC00LjUxLDY4LjcxLDI1Ljc4LDY5LjA0LDI2LjA5bC44OC43OS0xOS4yNSwyMi41NC0uODItLjk1Yy0uNDItLjQ5LTQyLjQ1LTQ4LjUxLTgyLjQ2LTI2LjA0LTQsMi4zOS03LjMsNS40MS05Ljk1LDguODEtLjI0LjM2LS40OS43LS43MiwxLjA1bC0uMDUtLjA0Yy03LjQ3LDEwLjI5LTkuMTMsMjMuNi01LjYxLDMzLjE0LDQuNzEsMTIuODMsMTcuMTgsMTcuNjMsMzQuMjIsMTMuMTUsMjkuNjEtNy43OCw2My4xOC0xNi41OSw4MS4zMi0yLjM3LDguMTUsNi40MSwxMi41NiwxNi43LDEzLjQ5LDMxLjQ5LDEuNSwyMy45LTExLjgsMzcuMzYtMjMuMjEsNDQuNDdaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDcxLjA0LDMyMC43N2gtMjQuOTFsLTI2LjgzLTY2Ljg2LS4xOC0uMDdjLTExLjE1LTQuNDctMjMuODEtMy44OS0zNC4yNywyLjAzLTIuMjcsMS4yOC00LjM5LDIuNzEtNi4zOCw0LjI0LTE0LjYsMTEuMjYtMjIuNiwyOS4xMi0yMiw0Ny41NS4yMyw3LjI2LjYsMTEuNy42MiwxMS44M2wuMTEsMS4yOWgtMzIuMjdsNjEuNjctMTQ4LjM4LTQuODEtMTJoMjQuOTJsNjQuMzQsMTYwLjM4Wk00MTcuMjEsMjQ4LjY2bC0yNy4xOC02Ny43NmMtLjc5LTEuOTYtMy41Ni0xLjk4LTQuMzctLjAzbC0xNy42LDQyLjMyYy01LjQxLDEzLjAxLTguODksMjYuNzQtMTAuMzEsNDAuNzQtLjA5Ljg3Ljk2LDEuMzksMS42Ljc5LDguOTgtOC40NSwyMy44LTE4LjQsNDMuMDctMTcuMTkuMzMtLjA0LjY1LS4xMS45OC0uMTRsLjAyLjIzYzMuOTUuMzIsOC4wNywxLjEyLDEyLjM3LDIuNDkuOTEuMjksMS43Ni0uNTcsMS40MS0xLjQ2WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTYzMi4xMywxNjAuMzh2MTYwLjM4aC0yNC43MnYtODMuNTdoLTcxLjAzdjgzLjU3aC0yNC43M3YtMTYwLjM4aDI0Ljczdjc0LjQ1aDcxLjAzdi03NC40NWgyNC43MloiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04NDAuNzYsMzIwLjc3aC00OC40NWwtLjI0LS4xMWMtLjM2LS4xNS01LjQzLTQuMjUtMTUuMzktMzQuODItNS41OS0xNy4xNy0xMS4yOC0yNi44Ny0xNy4wOS0zNS4zOC0xLjI1LTEuODQtMi44NC0zLjQ1LTQuNy00LjY4LS4xLS4wNi0uMTktLjEzLS4yOS0uMTktMy43Ni0yLjQ3LTguMzktMy4zMS0xMi44MS0yLjQ2LTcuNjUsMS40Ny0xNS4wNiw0LjEyLTIxLjkxLDcuODUtMS44MywxLTIuOTYtMS4wNy0xLjE0LTIuMDcsMTAuNjUtNS44MSwyMi41OC05LjA2LDM0LjY4LTkuNDh2LS4wNWgyLjc3YzExLjc1LS4wMSwyMi42OC01LjI2LDMwLjEzLTE0LjY1LDQuMjYtNS4zNyw2Ljk4LTExLjg2LDcuODUtMTguNjcsMi45Ny0yMy4zNS0xNS4yNC00My4zMi0zOC00My4zMmgtNDYuMzZ2MTU4LjAyaC0yNC43M3YtMTYwLjM4aDg4LjFjMjIuNzcsMCw0MS44OCwxOC42Myw0MS41LDQxLjM5LS4zNywyMi4xMS0xOC40OCwzOS45OS00MC42OCwzOS45OWgtMTcuOTVjLTEuMDMsMC0yLjA3LjA0LTMuMS4wNywyLjExLDEuMiw0LjI0LDIuNTgsNi4zOCw0LjJsLjE2LjEyYzcuNjksNS44NiwxNS41MSwxNC40MSwyMy4yNCwyNS40MiwyNy42LDM5LjI3LDUwLjQ2LDQ2LjgyLDUwLjY5LDQ2Ljg5bDcuMzUsMi4zMVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMDE2LjA1LDMyMC43N2gtMjQuOTFsLTI2LjgzLTY2Ljg2LS4xOC0uMDdjLTExLjE1LTQuNDctMjMuODEtMy44OS0zNC4yNywyLjAzLTIuMjcsMS4yOC00LjM5LDIuNzEtNi4zOCw0LjI0LTE0LjYsMTEuMjYtMjIuNiwyOS4xMi0yMiw0Ny41NS4yMyw3LjI2LjYsMTEuNy42MiwxMS44M2wuMTEsMS4yOWgtMzIuMjdsNjEuNjctMTQ4LjM4LTQuODEtMTJoMjQuOTJsNjQuMzQsMTYwLjM4Wk05NDguNDMsMjQ3LjYyYzMuOTUuMzIsOC4wNywxLjEyLDEyLjM3LDIuNDkuOTEuMjksMS43Ni0uNTcsMS40MS0xLjQ2bC0yNy4xOC02Ny43NmMtLjc5LTEuOTYtMy41Ni0xLjk4LTQuMzctLjAzbC0xNy42LDQyLjMyYy01LjQxLDEzLjAxLTguODksMjYuNzQtMTAuMzEsNDAuNzQtLjA5Ljg3Ljk2LDEuMzksMS42Ljc5LDguOTgtOC40NSwyMy44LTE4LjQsNDMuMDctMTcuMTlsMS4wMS4wOFoiLz4KICAgICAgPC9nPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="SAHRA" />
+      <p>Ręcznie tkane dywany berberyjskie z gór Atlas. Każdy splot to historia, każdy dywan — unikat.</p>
+      <div class="socials">
+        <a href="#" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+        <a href="#" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l.5-4H13V7.5c0-1 .3-1.5 1.5-1.5H17V2.5C16.5 2.2 15.4 2 14.5 2 11.5 2 10 3.8 10 7v3H7v4h3v8h3z"/></svg></a>
+        <a href="#" class="social-btn" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 20s2-6 3-10m1 0c1-1 2-1 3 0s1 4 0 5-3 1-4 0"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Sklep</h4><ul>
+      <li><a href="/sklep" target="_top">Wszystkie dywany</a></li>
+      <li><a href="/sklep" target="_top">Beni Mrirt</a></li>
+      <li><a href="/sklep" target="_top">Morocco Color</a></li>
+      <li><a href="/sklep" target="_top">Na zamówienie</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Marka</h4><ul>
+      <li><a href="/o-nas" target="_top">O Sahra</a></li>
+      <li><a href="/o-nas" target="_top">Proces tkania</a></li>
+      <li><a href="/o-nas" target="_top">Kobiety z Atlasu</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Pomoc</h4><ul>
+      <li><a href="/kontakt" target="_top">Kontakt</a></li>
+      <li><a href="/regulamin" target="_top">Regulamin</a></li>
+      <li><a href="/zwroty" target="_top">Zwroty</a></li>
+      <li><a href="/reklamacje" target="_top">Reklamacje</a></li>
+      <li><a href="#">Pielęgnacja</a></li>
+    </ul></div>
+    <div class="footer-col">
+      <h4>Płatności</h4>
+      <div class="payments"><span class="pay-badge blik">BLIK</span><span class="pay-badge">PayU</span><span class="pay-badge">Karta</span></div>
+      <h4 style="margin-top:28px">Dostawa</h4>
+      <div class="payments"><span class="pay-badge">InPost Paczkomat</span><span class="pay-badge">InPost Kurier</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Sahra Art. Wszystkie prawa zastrzeżone.</div>
+    <div><a href="/regulamin" target="_top">Regulamin</a>·<a href="/polityka-prywatnosci" target="_top">Polityka prywatności</a>·<a href="/zwroty" target="_top">Zwroty</a>·<a href="/reklamacje" target="_top">Reklamacje</a></div>
+  </div>
+</footer>
+
+<script>
+const thumbs = document.querySelectorAll('.gallery-thumb');
+const main = document.getElementById('mainImg');
+thumbs.forEach(t => t.addEventListener('click', () => {
+  thumbs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  main.src = t.dataset.src;
+}));
+</script>
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
+}, {threshold:.1, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('section > *, .product, .edit-card, .accordion-item, .team-card, .value-card').forEach(el=>{
+  el.classList.add('fade-up'); obs.observe(el);
+});
+</script>
+
+<script src="/sahra-cart-bridge.js"></script>
+<script src="/sahra-mobile-menu.js"></script>
+</body></html>
