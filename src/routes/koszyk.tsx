@@ -238,7 +238,7 @@ function CartPage() {
                 <span>{formatPLN(subtotalCents)}</span>
               </div>
               <div style={summaryRow}>
-                <span>Dostawa InPost</span>
+                <span>Dostawa DPD</span>
                 <span>{shippingCents === 0 ? "Gratis" : formatPLN(shippingCents)}</span>
               </div>
               {shippingCents > 0 && (

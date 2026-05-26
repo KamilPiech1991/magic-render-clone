@@ -42,11 +42,11 @@ serve(async (req) => {
     if (!customer.last_name || customer.last_name.length > 100) return bad(400, "Nazwisko wymagane");
     if (!customer.phone || customer.phone.length > 20) return bad(400, "Telefon wymagany");
 
-    const allowedMethods = ["inpost_locker", "inpost_courier", "dpd_pickup", "dpd_courier"];
+    const allowedMethods = ["dpd_pickup", "dpd_courier"];
     if (!allowedMethods.includes(shipping.method)) {
       return bad(400, "Niepoprawna metoda dostawy");
     }
-    const isPickup = shipping.method === "inpost_locker" || shipping.method === "dpd_pickup";
+    const isPickup = shipping.method === "dpd_pickup";
     if (isPickup) {
       if (!shipping.locker_code || shipping.locker_code.length > 20) {
         return bad(400, "Kod punktu odbioru wymagany");
@@ -109,14 +109,10 @@ serve(async (req) => {
     }
 
     const shippingPriceMap: Record<string, number> = {
-      inpost_locker: 1500,
-      inpost_courier: 2000,
       dpd_pickup: 1400,
       dpd_courier: 2200,
     };
     const shippingLabelMap: Record<string, string> = {
-      inpost_locker: "Dostawa InPost Paczkomat",
-      inpost_courier: "Dostawa InPost Kurier",
       dpd_pickup: "Dostawa DPD Pickup",
       dpd_courier: "Dostawa DPD Kurier",
     };
