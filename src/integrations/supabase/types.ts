@@ -194,7 +194,11 @@ export type Database = {
     }
     Enums: {
       order_status: "pending" | "paid" | "failed" | "shipped" | "cancelled"
-      shipping_method: "inpost_locker" | "inpost_courier"
+      shipping_method:
+        | "inpost_locker"
+        | "inpost_courier"
+        | "dpd_courier"
+        | "dpd_pickup"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -323,7 +327,12 @@ export const Constants = {
   public: {
     Enums: {
       order_status: ["pending", "paid", "failed", "shipped", "cancelled"],
-      shipping_method: ["inpost_locker", "inpost_courier"],
+      shipping_method: [
+        "inpost_locker",
+        "inpost_courier",
+        "dpd_courier",
+        "dpd_pickup",
+      ],
     },
   },
 } as const

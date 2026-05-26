@@ -19,7 +19,7 @@ type Form = {
   first_name: string;
   last_name: string;
   phone: string;
-  shipping_method: "inpost_locker" | "inpost_courier";
+  shipping_method: "inpost_locker" | "inpost_courier" | "dpd_pickup" | "dpd_courier";
   locker_code: string;
   street: string;
   city: string;
@@ -57,7 +57,16 @@ function CheckoutPage() {
     }
   }, [hydrated, items.length, navigate]);
 
-  const shippingCents = subtotalCents >= 50000 ? 0 : form.shipping_method === "inpost_courier" ? 2000 : 1500;
+  const shippingCents =
+    subtotalCents >= 50000
+      ? 0
+      : form.shipping_method === "inpost_courier"
+      ? 2000
+      : form.shipping_method === "dpd_courier"
+      ? 2200
+      : form.shipping_method === "dpd_pickup"
+      ? 1400
+      : 1500;
   const totalCents = subtotalCents + shippingCents;
 
   function update<K extends keyof Form>(key: K, value: Form[K]) {
@@ -79,10 +88,22 @@ function CheckoutPage() {
           },
           shipping: {
             method: form.shipping_method,
-            locker_code: form.shipping_method === "inpost_locker" ? form.locker_code : null,
-            street: form.shipping_method === "inpost_courier" ? form.street : null,
-            city: form.shipping_method === "inpost_courier" ? form.city : null,
-            postal_code: form.shipping_method === "inpost_courier" ? form.postal_code : null,
+              locker_code:
+                form.shipping_method === "inpost_locker" || form.shipping_method === "dpd_pickup"
+                  ? form.locker_code
+                  : null,
+              street:
+                form.shipping_method === "inpost_courier" || form.shipping_method === "dpd_courier"
+                  ? form.street
+                  : null,
+              city:
+                form.shipping_method === "inpost_courier" || form.shipping_method === "dpd_courier"
+                  ? form.city
+                  : null,
+              postal_code:
+                form.shipping_method === "inpost_courier" || form.shipping_method === "dpd_courier"
+                  ? form.postal_code
+                  : null,
           },
           notes: form.notes,
           items: items.map((i) => ({ product_id: i.productId, quantity: i.quantity })),
@@ -187,7 +208,7 @@ function CheckoutPage() {
             </Section>
 
             <Section title="Dostawa">
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "24px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "24px" }}>
                 <ShippingOption
                   selected={form.shipping_method === "inpost_locker"}
                   onClick={() => update("shipping_method", "inpost_locker")}
@@ -200,6 +221,18 @@ function CheckoutPage() {
                   title="InPost Kurier"
                   price={subtotalCents >= 50000 ? "Gratis" : "20 zł"}
                 />
+                <ShippingOption
+                  selected={form.shipping_method === "dpd_pickup"}
+                  onClick={() => update("shipping_method", "dpd_pickup")}
+                  title="DPD Pickup"
+                  price={subtotalCents >= 50000 ? "Gratis" : "14 zł"}
+                />
+                <ShippingOption
+                  selected={form.shipping_method === "dpd_courier"}
+                  onClick={() => update("shipping_method", "dpd_courier")}
+                  title="DPD Kurier"
+                  price={subtotalCents >= 50000 ? "Gratis" : "22 zł"}
+                />
               </div>
               {form.shipping_method === "inpost_locker" ? (
                 <Field label="Numer paczkomatu" required>
@@ -209,6 +242,17 @@ function CheckoutPage() {
                     required
                     maxLength={20}
                     placeholder="np. WAW01M"
+                    style={inputStyle}
+                  />
+                </Field>
+              ) : form.shipping_method === "dpd_pickup" ? (
+                <Field label="Kod punktu DPD Pickup" required>
+                  <input
+                    value={form.locker_code}
+                    onChange={(e) => update("locker_code", e.target.value.toUpperCase())}
+                    required
+                    maxLength={20}
+                    placeholder="np. PL12345"
                     style={inputStyle}
                   />
                 </Field>

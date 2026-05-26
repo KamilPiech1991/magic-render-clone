@@ -42,12 +42,14 @@ serve(async (req) => {
     if (!customer.last_name || customer.last_name.length > 100) return bad(400, "Nazwisko wymagane");
     if (!customer.phone || customer.phone.length > 20) return bad(400, "Telefon wymagany");
 
-    if (shipping.method !== "inpost_locker" && shipping.method !== "inpost_courier") {
+    const allowedMethods = ["inpost_locker", "inpost_courier", "dpd_pickup", "dpd_courier"];
+    if (!allowedMethods.includes(shipping.method)) {
       return bad(400, "Niepoprawna metoda dostawy");
     }
-    if (shipping.method === "inpost_locker") {
+    const isPickup = shipping.method === "inpost_locker" || shipping.method === "dpd_pickup";
+    if (isPickup) {
       if (!shipping.locker_code || shipping.locker_code.length > 20) {
-        return bad(400, "Numer paczkomatu wymagany");
+        return bad(400, "Kod punktu odbioru wymagany");
       }
     } else {
       if (!shipping.street || !shipping.city || !shipping.postal_code) {
@@ -106,13 +108,24 @@ serve(async (req) => {
       });
     }
 
-    const shippingCents =
-      subtotalCents >= 50000 ? 0 : shipping.method === "inpost_courier" ? 2000 : 1500;
+    const shippingPriceMap: Record<string, number> = {
+      inpost_locker: 1500,
+      inpost_courier: 2000,
+      dpd_pickup: 1400,
+      dpd_courier: 2200,
+    };
+    const shippingLabelMap: Record<string, string> = {
+      inpost_locker: "Dostawa InPost Paczkomat",
+      inpost_courier: "Dostawa InPost Kurier",
+      dpd_pickup: "Dostawa DPD Pickup",
+      dpd_courier: "Dostawa DPD Kurier",
+    };
+    const shippingCents = subtotalCents >= 50000 ? 0 : shippingPriceMap[shipping.method];
     if (shippingCents > 0) {
       lineItems.push({
         price_data: {
           currency: "pln",
-          product_data: { name: shipping.method === "inpost_courier" ? "Dostawa InPost Kurier" : "Dostawa InPost Paczkomat" },
+          product_data: { name: shippingLabelMap[shipping.method] },
           unit_amount: shippingCents,
         },
         quantity: 1,
@@ -128,10 +141,10 @@ serve(async (req) => {
         last_name: customer.last_name,
         phone: customer.phone,
         shipping_method: shipping.method,
-        shipping_locker_code: shipping.method === "inpost_locker" ? shipping.locker_code : null,
-        shipping_street: shipping.method === "inpost_courier" ? shipping.street : null,
-        shipping_city: shipping.method === "inpost_courier" ? shipping.city : null,
-        shipping_postal_code: shipping.method === "inpost_courier" ? shipping.postal_code : null,
+        shipping_locker_code: isPickup ? shipping.locker_code : null,
+        shipping_street: !isPickup ? shipping.street : null,
+        shipping_city: !isPickup ? shipping.city : null,
+        shipping_postal_code: !isPickup ? shipping.postal_code : null,
         subtotal_cents: subtotalCents,
         shipping_cents: shippingCents,
         total_cents: totalCents,
