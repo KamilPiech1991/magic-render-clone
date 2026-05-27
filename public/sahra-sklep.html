@@ -478,8 +478,6 @@
 
   function renderChips(){
     chipsBox.innerHTML = '';
-    const q = (fName.value||'').trim();
-    if(q) chipsBox.appendChild(makeChip('Nazwa: '+q, ()=>{ fName.value=''; apply(); }));
     const dimChecked = Array.from(fDimRadios).find(r=>r.checked);
     if(dimChecked){
       const lbl = dimChecked.value === 'lte200' ? 'Wymiar: do 2 m'
@@ -499,7 +497,6 @@
       clr.type='button'; clr.className='chip chip-clear';
       clr.textContent = 'Wyczyść wszystkie';
       clr.addEventListener('click', ()=>{
-        fName.value='';
         fDimRadios.forEach(r=>r.checked=false);
         collChecks.forEach(c=>c.checked=false);
         typeChecks.forEach(c=>c.checked=false);
