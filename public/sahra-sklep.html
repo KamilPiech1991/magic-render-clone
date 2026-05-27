@@ -315,6 +315,15 @@
         <label><input type="checkbox" value="Taznakht"> Taznakht</label>
       </div>
     </div>
+
+    <div class="filter-block">
+      <div class="filter-label">Typ</div>
+      <div class="color-list" id="fTypeList">
+        <label><input type="checkbox" value="cream"> Cream</label>
+        <label><input type="checkbox" value="color"> Color</label>
+        <label><input type="checkbox" value="multicolor"> Multicolor</label>
+      </div>
+    </div>
   </aside>
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
@@ -410,6 +419,7 @@
   const fSort = document.getElementById('fSort');
   const fDimRadios = document.querySelectorAll('#fDimList input[type="radio"]');
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
+  const typeChecks = document.querySelectorAll('#fTypeList input[type="checkbox"]');
   const chipsBox = document.getElementById('activeChips');
   const pagBox = document.getElementById('pagination');
   const PAGE_SIZE = 6;
@@ -433,6 +443,7 @@
     const q = (fName.value||'').trim().toLowerCase();
     const dimSel = Array.from(fDimRadios).find(r=>r.checked)?.value || '';
     const cats = Array.from(collChecks).filter(c=>c.checked).map(c=>c.value);
+    const types = Array.from(typeChecks).filter(c=>c.checked).map(c=>c.value);
     let n = 0;
     data.forEach(d => {
       let show = true;
@@ -441,6 +452,18 @@
       if(show && dimSel === 'lte250' && !(d.width <= 250)) show = false;
       if(show && dimSel === 'gt250' && !(d.width > 250)) show = false;
       if(show && cats.length && !cats.includes(d.cat)) show = false;
+      if(show && types.length){
+        const n2 = d.name;
+        const isMulti = n2.includes('multicolour') || n2.includes('multicolor');
+        const isColor = !isMulti && (n2.includes('colour') || n2.includes(' color'));
+        const isCream = n2.includes('cream');
+        const matchType = types.some(t =>
+          (t==='cream' && isCream) ||
+          (t==='color' && isColor) ||
+          (t==='multicolor' && isMulti)
+        );
+        if(!matchType) show = false;
+      }
       d.matches = show;
       if(show) n++;
     });
@@ -474,6 +497,10 @@
     Array.from(collChecks).filter(c=>c.checked).forEach(c=>{
       chipsBox.appendChild(makeChip(c.value, ()=>{ c.checked=false; apply(); }));
     });
+    Array.from(typeChecks).filter(c=>c.checked).forEach(c=>{
+      const lbl = c.value === 'cream' ? 'Cream' : c.value === 'color' ? 'Color' : 'Multicolor';
+      chipsBox.appendChild(makeChip('Typ: '+lbl, ()=>{ c.checked=false; apply(); }));
+    });
     if(chipsBox.children.length){
       const clr = document.createElement('button');
       clr.type='button'; clr.className='chip chip-clear';
@@ -482,6 +509,7 @@
         fName.value='';
         fDimRadios.forEach(r=>r.checked=false);
         collChecks.forEach(c=>c.checked=false);
+        typeChecks.forEach(c=>c.checked=false);
         apply();
       });
       chipsBox.appendChild(clr);
@@ -572,6 +600,7 @@
   [fName].forEach(i=>i.addEventListener('input', apply));
   fDimRadios.forEach(r=>r.addEventListener('change', apply));
   collChecks.forEach(c=>c.addEventListener('change', apply));
+  typeChecks.forEach(c=>c.addEventListener('change', apply));
   fSort.addEventListener('change', () => { currentPage = 1; sortGrid(); });
 
   // initial render
@@ -581,6 +610,7 @@
     fName.value='';
     fDimRadios.forEach(r=>r.checked=false);
     collChecks.forEach(c=>c.checked=false);
+    typeChecks.forEach(c=>c.checked=false);
     fSort.value='newest';
     apply();
   });
