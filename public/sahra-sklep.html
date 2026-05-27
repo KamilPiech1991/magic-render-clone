@@ -283,10 +283,6 @@
       <button type="button" id="resetFilters">Wyczyść</button>
     </div>
 
-    <div class="filter-block">
-      <div class="filter-label">Nazwa</div>
-      <input type="text" class="filter-search" id="fName" placeholder="np. Mistral, Amber…" />
-    </div>
 
     <div class="filter-block">
       <div class="filter-label">Sortuj</div>
@@ -415,7 +411,6 @@
   const counter = document.getElementById('prodCount');
   const noResults = document.getElementById('noResults');
   const grid = document.getElementById('productGrid');
-  const fName = document.getElementById('fName');
   const fSort = document.getElementById('fSort');
   const fDimRadios = document.querySelectorAll('#fDimList input[type="radio"]');
   const collChecks = document.querySelectorAll('#fCollectionList input[type="checkbox"]');
@@ -440,14 +435,12 @@
   });
 
   function apply(){
-    const q = (fName.value||'').trim().toLowerCase();
     const dimSel = Array.from(fDimRadios).find(r=>r.checked)?.value || '';
     const cats = Array.from(collChecks).filter(c=>c.checked).map(c=>c.value);
     const types = Array.from(typeChecks).filter(c=>c.checked).map(c=>c.value);
     let n = 0;
     data.forEach(d => {
       let show = true;
-      if(q && !d.name.includes(q)) show = false;
       if(show && dimSel === 'lte200' && !(d.width <= 200)) show = false;
       if(show && dimSel === 'lte250' && !(d.width <= 250)) show = false;
       if(show && dimSel === 'gt250' && !(d.width > 250)) show = false;
@@ -485,8 +478,6 @@
 
   function renderChips(){
     chipsBox.innerHTML = '';
-    const q = (fName.value||'').trim();
-    if(q) chipsBox.appendChild(makeChip('Nazwa: '+q, ()=>{ fName.value=''; apply(); }));
     const dimChecked = Array.from(fDimRadios).find(r=>r.checked);
     if(dimChecked){
       const lbl = dimChecked.value === 'lte200' ? 'Wymiar: do 2 m'
@@ -506,7 +497,6 @@
       clr.type='button'; clr.className='chip chip-clear';
       clr.textContent = 'Wyczyść wszystkie';
       clr.addEventListener('click', ()=>{
-        fName.value='';
         fDimRadios.forEach(r=>r.checked=false);
         collChecks.forEach(c=>c.checked=false);
         typeChecks.forEach(c=>c.checked=false);
@@ -597,7 +587,7 @@
     }, 500);
   }
 
-  [fName].forEach(i=>i.addEventListener('input', apply));
+  
   fDimRadios.forEach(r=>r.addEventListener('change', apply));
   collChecks.forEach(c=>c.addEventListener('change', apply));
   typeChecks.forEach(c=>c.addEventListener('change', apply));
@@ -607,7 +597,6 @@
   apply();
 
   document.getElementById('resetFilters').addEventListener('click', ()=>{
-    fName.value='';
     fDimRadios.forEach(r=>r.checked=false);
     collChecks.forEach(c=>c.checked=false);
     typeChecks.forEach(c=>c.checked=false);
