@@ -600,6 +600,7 @@
   [fName].forEach(i=>i.addEventListener('input', apply));
   fDimRadios.forEach(r=>r.addEventListener('change', apply));
   collChecks.forEach(c=>c.addEventListener('change', apply));
+  typeChecks.forEach(c=>c.addEventListener('change', apply));
   fSort.addEventListener('change', () => { currentPage = 1; sortGrid(); });
 
   // initial render
@@ -609,6 +610,7 @@
     fName.value='';
     fDimRadios.forEach(r=>r.checked=false);
     collChecks.forEach(c=>c.checked=false);
+    typeChecks.forEach(c=>c.checked=false);
     fSort.value='newest';
     apply();
   });
