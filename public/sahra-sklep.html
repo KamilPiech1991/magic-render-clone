@@ -435,14 +435,12 @@
   });
 
   function apply(){
-    const q = (fName.value||'').trim().toLowerCase();
     const dimSel = Array.from(fDimRadios).find(r=>r.checked)?.value || '';
     const cats = Array.from(collChecks).filter(c=>c.checked).map(c=>c.value);
     const types = Array.from(typeChecks).filter(c=>c.checked).map(c=>c.value);
     let n = 0;
     data.forEach(d => {
       let show = true;
-      if(q && !d.name.includes(q)) show = false;
       if(show && dimSel === 'lte200' && !(d.width <= 200)) show = false;
       if(show && dimSel === 'lte250' && !(d.width <= 250)) show = false;
       if(show && dimSel === 'gt250' && !(d.width > 250)) show = false;
