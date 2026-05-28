@@ -103,9 +103,7 @@
     try {
       const product = await fetchProductBySlug(slug);
       if (!product) throw new Error("Produkt nie znaleziony");
-      const qtyInput = document.querySelector(".qty input");
-      const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
-      persistAdd(product, qty);
+      persistAdd(product, 1);
       updateCartBadge();
       notifyParent({ type: "cart-updated" });
       buttonEl.textContent = "✓ Dodano";
