@@ -303,18 +303,6 @@ function CartPage() {
   );
 }
 
-const qtyBtn: React.CSSProperties = {
-  width: "36px",
-  height: "36px",
-  background: "none",
-  border: "none",
-  cursor: "pointer",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  color: "#1a1a1a",
-};
-
 const summaryRow: React.CSSProperties = {
   display: "flex",
   justifyContent: "space-between",
