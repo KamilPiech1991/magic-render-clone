@@ -1,0 +1,1 @@
+UPDATE public.products SET slug='berber-multicolour-04' WHERE slug='mistral';
