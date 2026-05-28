@@ -1,0 +1,1 @@
+UPDATE products SET name = 'Berber Cream 03 Beni Mrirt' WHERE slug = 'berber-cream-03';
