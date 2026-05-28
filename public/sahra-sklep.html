@@ -313,7 +313,7 @@
     </div>
 
     <div class="filter-block">
-      <div class="filter-label">Typ</div>
+      <div class="filter-label">Twój kolor</div>
       <div class="color-list" id="fTypeList">
         <label><input type="checkbox" value="cream"> Cream</label>
         <label><input type="checkbox" value="color"> Color</label>
@@ -490,7 +490,7 @@
     });
     Array.from(typeChecks).filter(c=>c.checked).forEach(c=>{
       const lbl = c.value === 'cream' ? 'Cream' : c.value === 'color' ? 'Color' : 'Multicolor';
-      chipsBox.appendChild(makeChip('Typ: '+lbl, ()=>{ c.checked=false; apply(); }));
+      chipsBox.appendChild(makeChip('Twój kolor: '+lbl, ()=>{ c.checked=false; apply(); }));
     });
     if(chipsBox.children.length){
       const clr = document.createElement('button');
