@@ -29,13 +29,10 @@ export const useCart = create<CartState>()(
         set((state) => {
           const existing = state.items.find((i) => i.productId === item.productId);
           if (existing) {
-            return {
-              items: state.items.map((i) =>
-                i.productId === item.productId ? { ...i, quantity: i.quantity + qty } : i,
-              ),
-            };
+            // Each rug is one-of-a-kind — max 1 per product
+            return { items: state.items };
           }
-          return { items: [...state.items, { ...item, quantity: qty }] };
+          return { items: [...state.items, { ...item, quantity: 1 }] };
         }),
       updateQuantity: (productId, qty) =>
         set((state) => ({
@@ -43,7 +40,7 @@ export const useCart = create<CartState>()(
             qty <= 0
               ? state.items.filter((i) => i.productId !== productId)
               : state.items.map((i) =>
-                  i.productId === productId ? { ...i, quantity: qty } : i,
+                  i.productId === productId ? { ...i, quantity: 1 } : i,
                 ),
         })),
       removeItem: (productId) =>
