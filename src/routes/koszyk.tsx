@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Trash2, Minus, Plus, ArrowRight } from "lucide-react";
+import { Trash2, ArrowRight } from "lucide-react";
 import { SahraHeader } from "@/components/SahraHeader";
 import { useCart, formatPLN } from "@/lib/cart-store";
 import { useEffect, useState } from "react";
@@ -17,7 +17,6 @@ export const Route = createFileRoute("/koszyk")({
 function CartPage() {
   const navigate = useNavigate();
   const items = useCart((s) => s.items);
-  const updateQuantity = useCart((s) => s.updateQuantity);
   const removeItem = useCart((s) => s.removeItem);
   const subtotalCents = useCart((s) => s.subtotalCents());
   const [hydrated, setHydrated] = useState(false);
@@ -168,27 +167,17 @@ function CartPage() {
                       style={{
                         display: "flex",
                         alignItems: "center",
+                        justifyContent: "center",
                         border: "1px solid #e5dccc",
                         background: "#fff",
+                        padding: "10px 18px",
+                        fontSize: "12px",
+                        letterSpacing: "0.12em",
+                        textTransform: "uppercase",
+                        color: "#5a4f3f",
                       }}
                     >
-                      <button
-                        onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                        style={qtyBtn}
-                        aria-label="Zmniejsz"
-                      >
-                        <Minus size={14} />
-                      </button>
-                      <span style={{ width: "40px", textAlign: "center", fontSize: "14px" }}>
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                        style={qtyBtn}
-                        aria-label="Zwiększ"
-                      >
-                        <Plus size={14} />
-                      </button>
+                      1 szt.
                     </div>
                     <button
                       onClick={() => removeItem(item.productId)}
@@ -313,18 +302,6 @@ function CartPage() {
     </div>
   );
 }
-
-const qtyBtn: React.CSSProperties = {
-  width: "36px",
-  height: "36px",
-  background: "none",
-  border: "none",
-  cursor: "pointer",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  color: "#1a1a1a",
-};
 
 const summaryRow: React.CSSProperties = {
   display: "flex",

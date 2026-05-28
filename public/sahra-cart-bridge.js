@@ -61,7 +61,8 @@
     const items = store.state?.items || [];
     const existing = items.find((i) => i.productId === product.id);
     if (existing) {
-      existing.quantity += qty;
+      // Each rug is one-of-a-kind — max 1 per product
+      existing.quantity = 1;
     } else {
       items.push({
         productId: product.id,
@@ -70,7 +71,7 @@
         priceCents: product.price_cents,
         dimensions: product.dimensions || null,
         imageUrl: product.image_url || null,
-        quantity: qty,
+        quantity: 1,
       });
     }
     store.state = { ...(store.state || {}), items };
@@ -103,9 +104,7 @@
     try {
       const product = await fetchProductBySlug(slug);
       if (!product) throw new Error("Produkt nie znaleziony");
-      const qtyInput = document.querySelector(".qty input");
-      const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
-      persistAdd(product, qty);
+      persistAdd(product, 1);
       updateCartBadge();
       notifyParent({ type: "cart-updated" });
       buttonEl.textContent = "✓ Dodano";
