@@ -155,7 +155,15 @@ serve(async (req) => {
     const { error: itemsErr } = await admin.from("order_items").insert(itemRowsWithOrder);
     if (itemsErr) throw itemsErr;
 
-    const origin = req.headers.get("origin") || req.headers.get("referer")?.replace(/\/[^/]*$/, "") || "https://magic-render-clone.lovable.app";
+    const ALLOWED_ORIGINS = new Set([
+      "https://magic-render-clone.lovable.app",
+      "https://sahraart.pl",
+      "https://www.sahraart.pl",
+    ]);
+    const requestOrigin = req.headers.get("origin") || "";
+    const origin = ALLOWED_ORIGINS.has(requestOrigin)
+      ? requestOrigin
+      : "https://magic-render-clone.lovable.app";
 
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
@@ -182,9 +190,12 @@ serve(async (req) => {
     });
   } catch (err) {
     console.error("create-checkout error:", err);
-    return new Response(JSON.stringify({ error: err instanceof Error ? err.message : "Internal error" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json", ...corsHeaders },
-    });
+    return new Response(
+      JSON.stringify({ error: "Wystąpił błąd wewnętrzny. Spróbuj ponownie." }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      },
+    );
   }
 });
