@@ -122,6 +122,40 @@
   .gallery-thumbs{grid-template-columns:repeat(4,1fr)}
 }
 
+/* STORY SECTION */
+.story-section{
+  background:var(--sahra-cream,#f5f0e8);
+  padding:100px 48px;
+}
+.story-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center;
+}
+.story-text small{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--sahra-red);display:block;margin-bottom:20px;
+}
+.story-text h2{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(32px,2.8vw,44px);line-height:1.15;
+  letter-spacing:-.01em;margin-bottom:28px;
+}
+.story-text h2 em{font-style:italic;color:var(--sahra-muted)}
+.story-text p{
+  font-size:15px;line-height:1.8;color:var(--sahra-ink);
+  margin-bottom:18px;
+}
+.story-video{
+  aspect-ratio:9/16;background:#000;overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.3);
+  max-width:380px;margin:0 auto;width:100%;
+}
+.story-video video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:880px){
+  .story-inner{grid-template-columns:1fr;gap:48px}
+  .story-section{padding:64px 24px}
+}
+
 /* CARE-CSS */
 
 .care-section{background:var(--sahra-paper);padding:100px 48px 120px;border-top:1px solid var(--sahra-line)}
@@ -234,6 +268,19 @@
   </div>
 </section>
 
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-text">
+      <small>Zobacz w ruchu</small>
+      <h2>Kolorowe rzemiosło, <em>które gra pierwszą rolę</em></h2>
+      <p>Berber Multicolour 01 to dywan inspirowany barwami Maroka. Mocny wzór i naturalna wełna sprawiają, że staje się centralnym punktem wnętrza bez dodatkowej oprawy.</p>
+      <p>Ręcznie tkany w tradycji Taznakht, łączy wyraziste kolory z miękką, autentyczną fakturą. Zobacz go w krótkiej rolce — w ruchu, świetle i codziennym kontekście.</p>
+    </div>
+    <div class="story-video">
+      <video src="/produkt/video/berber-multicolour-01.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Rolka produktu Berber Multicolour 01"></video>
+    </div>
+  </div>
+</section>
 
 <section class="care-section" id="pielegnacja">
   <div class="care-inner">
