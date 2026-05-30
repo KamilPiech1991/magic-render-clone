@@ -1,32 +1,41 @@
+# Wymuszamy ETag-based rewalidację przy każdym żądaniu — po Publish
+# klient natychmiast pobiera nową wersję, bez czekania na max-age.
+
+/*
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
+
 /*.html
-  Cache-Control: no-cache, must-revalidate, max-age=0
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /
-  Cache-Control: no-cache, must-revalidate, max-age=0
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /produkt/*
-  Cache-Control: no-cache, must-revalidate, max-age=0
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.js
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.css
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /produkt/video/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.jpg
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.jpeg
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.png
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.webp
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
 
 /*.svg
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
+
+/*.mp4
+  Cache-Control: public, no-cache, must-revalidate, max-age=0
