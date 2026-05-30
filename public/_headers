@@ -1,0 +1,32 @@
+/*.html
+  Cache-Control: no-cache, must-revalidate, max-age=0
+
+/
+  Cache-Control: no-cache, must-revalidate, max-age=0
+
+/produkt/*
+  Cache-Control: no-cache, must-revalidate, max-age=0
+
+/*.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/produkt/video/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.jpg
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.jpeg
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.png
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.webp
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.svg
+  Cache-Control: public, max-age=3600, must-revalidate
