@@ -39,6 +39,7 @@ function ProductPage() {
       .story-copy p{font-size:18px;line-height:1.7;color:#5f5247;max-width:560px;margin:0}
       .story-video{aspect-ratio:9/16;border-radius:0;overflow:hidden;background:#1b1713;box-shadow:0 24px 70px rgba(55,38,22,.18)}
       .story-video video{width:100%;height:100%;object-fit:cover;display:block}
+      .story-cta{display:inline-block;margin-top:28px;padding:14px 32px;background:#1a1a1a;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
       @media(max-width:820px){.story-section{padding:64px 24px}.story-inner{grid-template-columns:1fr;gap:34px}.story-video{max-width:360px;width:100%;margin:0 auto}}
     `;
     doc.head.appendChild(style);
@@ -51,6 +52,7 @@ function ProductPage() {
           <small>Zobacz w ruchu</small>
           <h2>${story.title}</h2>
           <p>${story.text}</p>
+          <a href="/o-nas" class="story-cta">Poznaj markę</a>
         </div>
         <div class="story-video">
           <video src="${story.src}?v=${version}" autoplay muted loop playsinline preload="metadata"></video>
