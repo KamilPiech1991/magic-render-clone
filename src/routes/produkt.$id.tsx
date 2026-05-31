@@ -52,8 +52,7 @@ function ProductPage() {
           <small>Zobacz w ruchu</small>
           <h2>${story.title}</h2>
           <p>${story.text}</p>
-        </div>
-        <a href="/o-nas" class="story-cta">Poznaj markę</a>
+          <a href="/o-nas" class="story-cta">Poznaj markę</a>
         </div>
         <div class="story-video">
           <video src="${story.src}?v=${version}" autoplay muted loop playsinline preload="metadata"></video>
