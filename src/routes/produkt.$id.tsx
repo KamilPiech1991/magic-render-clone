@@ -5,7 +5,7 @@ const productStoryVideos: Record<string, { src: string; title: string; text: str
     src: "/produkt/video/berber-colour-01.mp4",
     title: "Zobacz Berber Colour 01 w ruchu",
     text:
-      "Ręcznie tkany dywan w ciepłej, głębokiej tonacji. Na krótkim filmie najlepiej widać jego fakturę, pracę włókna i naturalne przejścia koloru w świetle.",
+      "Ręcznie tkany dywan w ciepłej, głębokiej tonacji. Na krótkim filmie najlepiej widać jego fakturę, pracę włókna i naturalne przejścia koloru w świetle. To, czego nie widać na zdjęciu — głębia faktury, miękkie cienie pomiędzy supełkami i sposób, w jaki wełna oddycha pod światłem dziennym. Każdy ruch kamery odsłania inny detal ręcznej pracy. Taki film najlepiej ogląda się powoli — daje wyobrażenie, jak dywan zachowa się u Ciebie w domu: jak zareaguje na poranne słońce, ciepłe światło lampy wieczorem i bose stopy w niedzielny poranek.",
   },
 };
 
