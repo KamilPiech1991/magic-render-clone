@@ -44,16 +44,16 @@ GET /rest/v1/products
 
 Required fields for catalog rendering:
 
-| Field | Used by |
-| --- | --- |
-| `slug` | Product link target `/produkt/{slug}` |
-| `name` | Card title and color-type inference |
-| `dimensions` | Card subtitle and dimension filter parsing |
-| `price_cents` | PLN display and price sorting |
-| `badge` | Optional card badge |
-| `collection` | `data-cat` for collection filter |
-| `color` | Stored on `data-color`; not currently used by type filter |
-| `image_url` | Product image |
+| Field         | Used by                                                   |
+| ------------- | --------------------------------------------------------- |
+| `slug`        | Product link target `/produkt/{slug}`                     |
+| `name`        | Card title and color-type inference                       |
+| `dimensions`  | Card subtitle and dimension filter parsing                |
+| `price_cents` | PLN display and price sorting                             |
+| `badge`       | Optional card badge                                       |
+| `collection`  | `data-cat` for collection filter                          |
+| `color`       | Stored on `data-color`; not currently used by type filter |
+| `image_url`   | Product image                                             |
 
 The `products` table is public-readable only when `active = true`; checkout and
 stock changes happen through service-role Edge Functions.
@@ -77,7 +77,7 @@ applies filters, active chips, sorting, pagination, and visible-card animation.
 Dimensions are parsed from product card text with:
 
 ```js
-dimText.match(/(\d+)\s*[×x]\s*(\d+)/)
+dimText.match(/(\d+)\s*[×x]\s*(\d+)/);
 ```
 
 The first parsed number is treated as width. Keep dimensions in a form such as
@@ -120,8 +120,8 @@ Static product detail pages under `public/produkt/*.html` include
    `products`.
 3. Writes a Zustand-compatible `sahra-cart` object into `localStorage`.
 4. Forces quantity to `1` for existing or new items because rugs are unique.
-5. Updates `.cart-count` badges and posts `{ source: "sahra-cart",
-   type: "cart-updated" }` to the parent iframe window.
+5. Updates `.cart-count` badges and posts a `cart-updated` message from source
+   `sahra-cart` to the parent iframe window.
 
 Buttons with `.add-to-cart` have inline handlers removed and replaced by the
 bridge. Cart icons matching `[data-cart-icon]`, `.cart-icon`, or `.header-cart`
