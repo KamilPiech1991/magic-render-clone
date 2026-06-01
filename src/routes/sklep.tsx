@@ -13,8 +13,17 @@ export const Route = createFileRoute("/sklep")({
 function Page() {
   return (
     <iframe
-      src="/sahra-sklep.html"
+      src="/sahra-sklep.html?v=filters-order-2026-06-01"
       title="SAHRA"
+      onLoad={(event) => {
+        const doc = event.currentTarget.contentDocument;
+        const colorBlock = doc?.querySelector("#fTypeList")?.closest(".filter-block");
+        const collectionBlock = doc?.querySelector("#fCollectionList")?.closest(".filter-block");
+
+        if (colorBlock && collectionBlock && colorBlock.compareDocumentPosition(collectionBlock) & Node.DOCUMENT_POSITION_PRECEDING) {
+          collectionBlock.parentElement?.insertBefore(colorBlock, collectionBlock);
+        }
+      }}
       style={{
         position: "fixed",
         inset: 0,
