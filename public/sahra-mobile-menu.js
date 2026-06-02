@@ -50,7 +50,7 @@
       '  <nav class="mobile-menu-nav">' +
       '    <a href="/sklep" target="_top">Sklep</a>' +
       '    <a href="/sklep" target="_top">Kolekcje</a>' +
-      '    <a href="/sklep" target="_top">Na zamówienie</a>' +
+      '    <a href="/na-zamowienie" target="_top">Na zamówienie</a>' +
       '    <a href="/o-nas" target="_top">O marce</a>' +
       '    <a href="/kontakt" target="_top">Kontakt</a>' +
       '  </nav>' +
