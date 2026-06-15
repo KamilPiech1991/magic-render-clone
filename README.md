@@ -26,14 +26,14 @@ npm run dev
 
 Useful scripts:
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server. |
-| `npm run build` | Build the TanStack Start app. |
-| `npm run build:dev` | Build with Vite development mode. |
-| `npm run preview` | Preview a production build locally. |
-| `npm run lint` | Run ESLint. |
-| `npm run format` | Format files with Prettier. |
+| Command             | Purpose                             |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Start the Vite dev server.          |
+| `npm run build`     | Build the TanStack Start app.       |
+| `npm run build:dev` | Build with Vite development mode.   |
+| `npm run preview`   | Preview a production build locally. |
+| `npm run lint`      | Run ESLint.                         |
+| `npm run format`    | Format files with Prettier.         |
 
 There is no test script in `package.json` today; use build and lint as the
 baseline verification for documentation-only or frontend changes.
@@ -43,14 +43,14 @@ baseline verification for documentation-only or frontend changes.
 The React app reads Supabase configuration through the generated client in
 `src/integrations/supabase/client.ts`:
 
-| Variable | Used by |
-| --- | --- |
-| `VITE_SUPABASE_URL` or `SUPABASE_URL` | Browser/SSR Supabase client |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_PUBLISHABLE_KEY` | Browser/SSR Supabase client |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase edge functions |
-| `STRIPE_SANDBOX_API_KEY` or `STRIPE_API_KEY` | Checkout creation and status fallback |
-| `PAYMENTS_SANDBOX_WEBHOOK_SECRET` | Sandbox Stripe webhook verification |
-| `PAYMENTS_WEBHOOK_SECRET` | Live Stripe webhook verification |
+| Variable                                                      | Used by                               |
+| ------------------------------------------------------------- | ------------------------------------- |
+| `VITE_SUPABASE_URL` or `SUPABASE_URL`                         | Browser/SSR Supabase client           |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` or `SUPABASE_PUBLISHABLE_KEY` | Browser/SSR Supabase client           |
+| `SUPABASE_SERVICE_ROLE_KEY`                                   | Supabase edge functions               |
+| `STRIPE_SANDBOX_API_KEY` or `STRIPE_API_KEY`                  | Checkout creation and status fallback |
+| `PAYMENTS_SANDBOX_WEBHOOK_SECRET`                             | Sandbox Stripe webhook verification   |
+| `PAYMENTS_WEBHOOK_SECRET`                                     | Live Stripe webhook verification      |
 
 Several static scripts in `public/` also contain the Supabase project URL and
 anon key directly. If the Supabase project or anon key changes, update those

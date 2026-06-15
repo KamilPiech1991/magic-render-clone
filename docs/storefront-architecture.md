@@ -9,27 +9,27 @@ Supabase edge functions.
 The TanStack Start app owns routing and the React commerce pages. Most content
 pages are static HTML loaded inside full-viewport iframes.
 
-| Concern | Source files | Notes |
-| --- | --- | --- |
-| Router shell | `src/router.tsx`, `src/routes/__root.tsx` | React root listens for iframe messages and syncs cart badges. |
-| Generated route tree | `src/routeTree.gen.ts` | Auto-generated; do not hand-edit. |
-| Static pages | `public/sahra-*.html` | Homepage, shop, legal, info, and contact pages. |
-| Product pages | `public/produkt/*.html` | Slug must match the Supabase `products.slug` used by add-to-cart. |
-| React cart | `src/routes/koszyk.tsx` | Reads persisted Zustand state. |
-| React checkout | `src/routes/checkout.tsx` | Calls `create-checkout` and redirects to Stripe. |
-| React order status | `src/routes/zamowienie.$id.tsx` | Polls `get-order-status`; clears cart when paid. |
+| Concern              | Source files                              | Notes                                                             |
+| -------------------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| Router shell         | `src/router.tsx`, `src/routes/__root.tsx` | React root listens for iframe messages and syncs cart badges.     |
+| Generated route tree | `src/routeTree.gen.ts`                    | Auto-generated; do not hand-edit.                                 |
+| Static pages         | `public/sahra-*.html`                     | Homepage, shop, legal, info, and contact pages.                   |
+| Product pages        | `public/produkt/*.html`                   | Slug must match the Supabase `products.slug` used by add-to-cart. |
+| React cart           | `src/routes/koszyk.tsx`                   | Reads persisted Zustand state.                                    |
+| React checkout       | `src/routes/checkout.tsx`                 | Calls `create-checkout` and redirects to Stripe.                  |
+| React order status   | `src/routes/zamowienie.$id.tsx`           | Polls `get-order-status`; clears cart when paid.                  |
 
 Route ownership:
 
-| Route | Rendered by | Asset or codepath |
-| --- | --- | --- |
-| `/` | iframe | `/sahra-homepage.html` |
-| `/sklep` | iframe | `/sahra-sklep.html?v=filters-order-2026-06-01` |
-| `/produkt/$id` | iframe | `/produkt/{id}.html?v=story-video-2026-05-30` |
-| `/na-zamowienie`, `/kontakt`, `/o-nas`, legal pages | iframe | Matching `public/sahra-*.html` |
-| `/koszyk` | React | `src/routes/koszyk.tsx` |
-| `/checkout` | React | `src/routes/checkout.tsx` |
-| `/zamowienie/$id` | React | `src/routes/zamowienie.$id.tsx` |
+| Route                                               | Rendered by | Asset or codepath                              |
+| --------------------------------------------------- | ----------- | ---------------------------------------------- |
+| `/`                                                 | iframe      | `/sahra-homepage.html`                         |
+| `/sklep`                                            | iframe      | `/sahra-sklep.html?v=filters-order-2026-06-01` |
+| `/produkt/$id`                                      | iframe      | `/produkt/{id}.html?v=story-video-2026-05-30`  |
+| `/na-zamowienie`, `/kontakt`, `/o-nas`, legal pages | iframe      | Matching `public/sahra-*.html`                 |
+| `/koszyk`                                           | React       | `src/routes/koszyk.tsx`                        |
+| `/checkout`                                         | React       | `src/routes/checkout.tsx`                      |
+| `/zamowienie/$id`                                   | React       | `src/routes/zamowienie.$id.tsx`                |
 
 The product route can inject an extra story video section for configured slugs in
 `src/routes/produkt.$id.tsx`. Currently this is configured for
@@ -42,7 +42,7 @@ The public HTML pages usually load these shared scripts:
 - `sahra-cart-bridge.js` adds cart badges, handles `.add-to-cart` buttons, and
   navigates cart icons to `/koszyk`.
 - `sahra-mobile-menu.js` injects a mobile menu when a page has `.header
-  .header-inner` and no `.mobile-menu-btn`.
+.header-inner` and no `.mobile-menu-btn`.
 - `search-overlay.js` opens product search from `[aria-label="Wyszukaj"]` or
   `Ctrl/Cmd+K`.
 - `auth-overlay.js` provides the static account overlay.
@@ -115,14 +115,14 @@ Important constraints:
 
 Commerce rules verified in code:
 
-| Rule | Source |
-| --- | --- |
-| Free shipping threshold is 50000 cents (500 PLN). | `checkout.tsx`, `create-checkout` |
-| DPD Pickup costs 1400 cents unless free shipping applies. | `checkout.tsx`, `create-checkout` |
-| DPD Courier costs 2200 cents unless free shipping applies. | `checkout.tsx`, `create-checkout` |
-| Cart page estimates delivery as 1500 cents below the free shipping threshold. | `koszyk.tsx` |
-| Stripe payment methods are `card`, `blik`, and `p24`; locale is `pl`. | `create-checkout` |
-| Redirect origins are allow-listed for Lovable preview and `sahraart.pl`. | `create-checkout` |
+| Rule                                                                          | Source                            |
+| ----------------------------------------------------------------------------- | --------------------------------- |
+| Free shipping threshold is 50000 cents (500 PLN).                             | `checkout.tsx`, `create-checkout` |
+| DPD Pickup costs 1400 cents unless free shipping applies.                     | `checkout.tsx`, `create-checkout` |
+| DPD Courier costs 2200 cents unless free shipping applies.                    | `checkout.tsx`, `create-checkout` |
+| Cart page estimates delivery as 1500 cents below the free shipping threshold. | `koszyk.tsx`                      |
+| Stripe payment methods are `card`, `blik`, and `p24`; locale is `pl`.         | `create-checkout`                 |
+| Redirect origins are allow-listed for Lovable preview and `sahraart.pl`.      | `create-checkout`                 |
 
 Do not rely on client prices. Any pricing, stock, or shipping change must be
 implemented server-side in `create-checkout` first, then mirrored in React UI and
