@@ -85,9 +85,9 @@ inside `create-checkout`, not from browser-provided prices.
 
 Supported shipping methods in the checkout function are:
 
-| Method | Required fields | Current function price |
-| --- | --- | --- |
-| `dpd_pickup` | `locker_code` | 14 zl, free from 500 zl subtotal |
+| Method        | Required fields                 | Current function price           |
+| ------------- | ------------------------------- | -------------------------------- |
+| `dpd_pickup`  | `locker_code`                   | 14 zl, free from 500 zl subtotal |
 | `dpd_courier` | `street`, `city`, `postal_code` | 22 zl, free from 500 zl subtotal |
 
 The function accepts at most 50 line items and item quantities from `1` to `20`,
@@ -184,12 +184,12 @@ window where the customer returns before the webhook is processed.
 
 Handled event types:
 
-| Event type | Behavior |
-| --- | --- |
+| Event type                   | Behavior                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------- |
 | `checkout.session.completed` | Marks order `paid`, records payment intent and `paid_at`, decrements stock |
-| `transaction.completed` | Same successful-payment behavior |
-| `checkout.session.expired` | Marks pending order `failed` |
-| `transaction.payment_failed` | Marks pending order `failed` |
+| `transaction.completed`      | Same successful-payment behavior                                           |
+| `checkout.session.expired`   | Marks pending order `failed`                                               |
+| `transaction.payment_failed` | Marks pending order `failed`                                               |
 
 Stock decrement happens after an order transitions to `paid`, and only if it was
 not already `paid`. This protects against duplicate successful webhooks for the
